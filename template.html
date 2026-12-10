@@ -442,6 +442,7 @@
                 -webkit-line-clamp: 2;
             }
             .card::before { display: none; }
+            .fan .card::before { display: block; }
             .card p {
                 max-width: 100%;
                 margin: 3px auto 0;
@@ -555,7 +556,7 @@
         <div class="modal-content deck-builder-content">
             <h3 id="deck-builder-title">Susun Deck</h3>
             <div class="deck-builder-summary">
-                <p>Pilih 5–25 kartu. Setiap kartu hanya dapat dipilih satu kali.</p>
+                <p>Pilih tepat 25 kartu. Setiap kartu hanya dapat dipilih satu kali.</p>
                 <strong id="deck-builder-count">0 / 25</strong>
             </div>
             <p id="deck-builder-status" role="status">Pilih kartu untuk membentuk deck.</p>
@@ -585,7 +586,7 @@
             </select>
             <input type="text" id="input-p1" placeholder="Nama kamu" maxlength="24">
             <button id="build-deck-btn" class="start-btn" onclick="bukaPenyusunDeck()">Susun Deck</button>
-            <p id="deck-summary" role="status" style="margin:-6px 0 4px; color:#f0d58a;">Pilih 5–25 kartu untuk deck kamu.</p>
+            <p id="deck-summary" role="status" style="margin:-6px 0 4px; color:#f0d58a;">Pilih tepat 25 kartu untuk deck kamu.</p>
             <div id="solo-options">
                 <label for="bot-difficulty" style="color:#f0d58a;">Level bot</label>
                 <select id="bot-difficulty" style="padding:8px; border-radius:8px; border:1px solid var(--gold-border); background:#20170f; color:#ffd76a; font:inherit;">
@@ -781,7 +782,6 @@
         }
 
         let masterDeckList = __DECK_JSON__;
-        const MIN_DECK_SIZE = 5;
         const MAX_DECK_SIZE = 25;
         let selectedDeckCodes = [];
         let deckBuilderCodes = [];
@@ -797,8 +797,7 @@
 
         function validasiDeck(kodeKartu) {
             if (!Array.isArray(kodeKartu)) return "Deck tidak valid.";
-            if (kodeKartu.length < MIN_DECK_SIZE) return `Pilih minimal ${MIN_DECK_SIZE} kartu.`;
-            if (kodeKartu.length > MAX_DECK_SIZE) return `Deck maksimal ${MAX_DECK_SIZE} kartu.`;
+            if (kodeKartu.length !== MAX_DECK_SIZE) return `Deck harus berisi tepat ${MAX_DECK_SIZE} kartu.`;
             if (new Set(kodeKartu).size !== kodeKartu.length) return "Deck tidak boleh berisi kartu duplikat.";
             const kodeTersedia = new Set(semuaKodeKartu());
             if (kodeKartu.some(kode => !kodeTersedia.has(kode))) return "Deck berisi kartu yang tidak tersedia.";
@@ -809,9 +808,9 @@
             const summary = document.getElementById('deck-summary');
             const button = document.getElementById('build-deck-btn');
             if (summary) {
-                summary.textContent = selectedDeckCodes.length >= MIN_DECK_SIZE
-                    ? `Deck siap: ${selectedDeckCodes.length} / ${MAX_DECK_SIZE} kartu.`
-                    : `Pilih minimal ${MIN_DECK_SIZE} kartu untuk deck kamu.`;
+                summary.textContent = selectedDeckCodes.length === MAX_DECK_SIZE
+                    ? `Deck siap: ${MAX_DECK_SIZE} / ${MAX_DECK_SIZE} kartu.`
+                    : `Pilih ${MAX_DECK_SIZE - selectedDeckCodes.length} kartu lagi untuk melengkapi deck.`;
             }
             if (button) button.disabled = deckLocked;
         }
@@ -823,12 +822,10 @@
             const terpilih = new Set(deckBuilderCodes);
             grid.replaceChildren();
             count.textContent = `${deckBuilderCodes.length} / ${MAX_DECK_SIZE}`;
-            if (deckBuilderCodes.length < MIN_DECK_SIZE) {
-                status.textContent = `Pilih ${MIN_DECK_SIZE - deckBuilderCodes.length} kartu lagi.`;
-            } else if (deckBuilderCodes.length === MAX_DECK_SIZE) {
-                status.textContent = "Jumlah maksimal kartu sudah tercapai.";
+            if (deckBuilderCodes.length === MAX_DECK_SIZE) {
+                status.textContent = `Deck berisi tepat ${MAX_DECK_SIZE} kartu.`;
             } else {
-                status.textContent = "Deck memenuhi jumlah minimum; kamu masih bisa menambah kartu.";
+                status.textContent = `Pilih ${MAX_DECK_SIZE - deckBuilderCodes.length} kartu lagi agar deck berisi ${MAX_DECK_SIZE} kartu.`;
             }
 
             masterDeckList.forEach(card => {
@@ -944,10 +941,12 @@
 
         // Hancurkan kartu milik pemain (hormati Domain Euclid). Mengembalikan true jika benar-benar hancur.
         function hancurkanKartu(pemilik, c) {
-            if (pemilik.domainEuclid) { log(`${c.nama} selamat dari kehancuran karena ROUND OF EUCLID - FATHER OF GEOMETRY!`); return false; }
+            if (pemilik.domainEuclid && c.tipe === "Bidak") { log(`${c.nama} selamat dari kehancuran karena ROUND OF EUCLID - FATHER OF GEOMETRY!`); return false; }
             let idx = pemilik.field.indexOf(c);
             if (idx === -1) return false;
             pemilik.grave.push(pemilik.field.splice(idx, 1)[0]);
+            if (c.efekId === "D01") pemilik.domainEuclid = false;
+            if (c.efekId === "D02") pemilik.domainHarmonic = false;
             return true;
         }
 
@@ -1379,8 +1378,7 @@
                 const guestDeckSize = guestDeckSizeSnapshot.val();
                 if (guestReadySnapshot.val() !== true ||
                     !Number.isInteger(guestDeckSize) ||
-                    guestDeckSize < MIN_DECK_SIZE ||
-                    guestDeckSize > MAX_DECK_SIZE) {
+                    guestDeckSize !== MAX_DECK_SIZE) {
                     throw new Error('Deck awal Pemain 2 belum siap. Minta Pemain 2 bergabung ulang, lalu coba lagi.');
                 }
                 gameMode = 'online';
@@ -1564,7 +1562,7 @@
                 }
                 log(`${activePlayer.nama} mengaktifkan efek ${card.nama}.`);
                 
-                await MathraCardEffects.aktifkan(card, activePlayer, opponent, { state, UI, log, hitungAfiliasi, punyaAfiliasi, pilihDariDaftar, hancurkanKartu });
+                await MathraCardEffects.aktifkan(card, activePlayer, opponent, { state, UI, log, hitungAfiliasi, punyaAfiliasi, pilihDariDaftar, hancurkanKartu, tarikKartu });
             } else {
                 await UI.alert(`Jawaban SALAH! Kunci Jawaban: ${jawabanKunci}.\nEfek dibatalkan.`, "Resolusi Gagal");
                 log(`${activePlayer.nama} salah menjawab. Efek ${card.nama} batal.`);
@@ -1600,6 +1598,10 @@
                 }
             }
 
+            if (card.tipe === "Bidak" && activePlayer.domainHarmonic) {
+                card.atk += 50;
+                log(`${card.nama} mendapat +50 ATK dari Domain ${activePlayer.nama}.`);
+            }
             card.hasAttacked = 0;
             activePlayer.field.push(card);
             activePlayer.hand.splice(handIndex, 1);
@@ -1658,12 +1660,14 @@
                     await mainkanKartu(pilihan.index);
                 }
 
-                if (!state.isGameOver && state.turnCount > 1 && bot.field.some(c => c.tipe === 'Bidak' && c.hasAttacked < maksSerang(c, bot)) &&
+                if (!state.isGameOver && state.turnCount > 1 && bot.field.some(c => c.tipe === 'Bidak' &&
+                    c.hasAttacked < maksSerang(c, bot) && c.cannotAttackTurn !== state.turnCount) &&
                     bot.dilarangSerangPadaGiliran !== state.turnCount) {
                     await faseSerang();
                     let attempts = 0;
                     while (isAttackingPhase && !state.isGameOver && attempts++ < 10) {
-                        const ready = bot.field.findIndex(c => c.tipe === 'Bidak' && c.hasAttacked < maksSerang(c, bot));
+                        const ready = bot.field.findIndex(c => c.tipe === 'Bidak' &&
+                            c.hasAttacked < maksSerang(c, bot) && c.cannotAttackTurn !== state.turnCount);
                         if (ready < 0) break;
                         attackerIndex = ready;
                         botAttackingCard = bot.field[ready];
@@ -1724,8 +1728,9 @@
             if (state.turnCount === 1) { await UI.alert("Pemain giliran pertama tidak diizinkan menyerang!"); return; }
             let activePlayer = state.turn === 1 ? state.p1 : state.p2;
             if (activePlayer.dilarangSerangPadaGiliran === state.turnCount) { await UI.alert("Duoslum telah diaktifkan: kamu tidak dapat menyerang pada giliran ini."); return; }
-            let readyCards = activePlayer.field.filter(c => c.tipe === "Bidak" && c.hasAttacked === 0);
-            let mixgonReady = activePlayer.field.filter(c => c.tipe === "Bidak" && maksSerang(c, activePlayer) > 1 && c.hasAttacked < maksSerang(c, activePlayer));
+            let readyCards = activePlayer.field.filter(c => c.tipe === "Bidak" && c.hasAttacked === 0 && c.cannotAttackTurn !== state.turnCount);
+            let mixgonReady = activePlayer.field.filter(c => c.tipe === "Bidak" && maksSerang(c, activePlayer) > 1 &&
+                c.hasAttacked < maksSerang(c, activePlayer) && c.cannotAttackTurn !== state.turnCount);
             
             if (readyCards.length === 0 && mixgonReady.length === 0) { await UI.alert("Semua Bidak sudah menyerang, atau field kosong."); return; }
             
@@ -1765,6 +1770,7 @@
                 if(clickedCard.tipe !== "Bidak") { await UI.alert("Hanya Bidak yang bisa menyerang!"); return; }
                 
                 let maxAttacks = maksSerang(clickedCard, activePlayer);
+                if (clickedCard.cannotAttackTurn === state.turnCount) { await UI.alert("Bidak ini tidak dapat menyerang pada giliran ini."); return; }
                 if(clickedCard.hasAttacked >= maxAttacks) { await UI.alert("Bidak ini sudah menyerang maksimal!"); return; }
                 
                 if (attackerIndex === originalIndex) {
@@ -1793,6 +1799,7 @@
             if (opponent.field.some(c => c.tipe === "Bidak")) { await UI.alert("Lawan memiliki Bidak! Direct Attack Batal."); return; }
             
             let attacker = activePlayer.field[attackerIndex]; 
+            if (attacker.cannotAttackTurn === state.turnCount) { await UI.alert("Bidak ini tidak dapat menyerang pada giliran ini."); return; }
             let isConfirmed = await UI.confirm(`[${opponent.nama}]\nIzinkan ${activePlayer.nama} melakukan Direct Attack dengan ${attacker.nama}?`, "Konfirmasi Lawan");
             if(!isConfirmed) return;
 
@@ -1811,6 +1818,7 @@
             let opponent = state.turn === 1 ? state.p2 : state.p1;
             let attacker = activePlayer.field[attackerIndex]; let target = opponent.field[targetIndex];
 
+            if (attacker.cannotAttackTurn === state.turnCount) { await UI.alert("Bidak ini tidak dapat menyerang pada giliran ini."); return; }
             let isConfirmed = await UI.confirm(`[${opponent.nama}]\nBenarkan bahwa <b>${attacker.nama}</b> menyerang <b>${target.nama}</b> di lapangan fisik Anda?`, "Konfirmasi Meja");
             if(!isConfirmed) { attackerIndex = null; targetIndex = null; updateUI(); return; }
 
@@ -2071,7 +2079,8 @@
                 fieldData.forEach((card, idx) => {
                     let maxAttacks = maksSerang(card, activePlayer);
                     let isSelected = (isAttackingPhase && playerNum === state.turn && attackerIndex === idx) ? "selected" : "";
-                    let isUsed = (playerNum === state.turn && card.tipe === "Bidak" && card.hasAttacked >= maxAttacks) ? "used" : "";
+                    let isUsed = (playerNum === state.turn && card.tipe === "Bidak" &&
+                        (card.hasAttacked >= maxAttacks || card.cannotAttackTurn === state.turnCount)) ? "used" : "";
                     
                     let atkText = card.tipe === "Bidak" 
                         ? `ATK: ${card.atk}<br><span style="font-size:0.75em; font-weight:600; opacity:0.8;">Dasar: ${card.baseAtk}</span>` 

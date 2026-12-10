@@ -264,5 +264,271 @@
     "efekTeks": "Semua bidakmu tidak bisa hancur. Di setiap akhir giliranmu, pilih satu bidak untuk dihancurkan atau hancurkan kartu ini.",
     "efekId": "D01",
     "soalId": null
+  },
+  {
+    "id": 25,
+    "kode": "B17",
+    "nama": "Linearion - The Balance Keeper",
+    "tipe": "Bidak",
+    "afiliasi": "Algebra",
+    "atk": 120,
+    "efekTeks": "Setelah berhasil diaktifkan, kartu ini mendapat 100 ATK.",
+    "efekId": "B17",
+    "soalId": "B17"
+  },
+  {
+    "id": 26,
+    "kode": "B18",
+    "nama": "Sequencor - Arithmetic Vanguard",
+    "tipe": "Bidak",
+    "afiliasi": "Algebra",
+    "atk": 100,
+    "efekTeks": "Kartu ini mendapat 50 ATK untuk setiap Bidak lain milikmu yang ada di field.",
+    "efekId": "B18",
+    "soalId": "B18"
+  },
+  {
+    "id": 27,
+    "kode": "B19",
+    "nama": "Gradient Void - Vector Breaker",
+    "tipe": "Bidak",
+    "afiliasi": "Vector",
+    "atk": 130,
+    "efekTeks": "Pilih satu Bidak lawan. ATK-nya berkurang 100.",
+    "efekId": "B19",
+    "soalId": "B19"
+  },
+  {
+    "id": 28,
+    "kode": "B20",
+    "nama": "Mediatrix - Coordinate Mender",
+    "tipe": "Bidak",
+    "afiliasi": "Coordinate",
+    "atk": 110,
+    "efekTeks": "Memulihkan 400 HP.",
+    "efekId": "B20",
+    "soalId": "B20"
+  },
+  {
+    "id": 29,
+    "kode": "B21",
+    "nama": "Oppositor - Counterweight Guardian",
+    "tipe": "Bidak",
+    "afiliasi": "Coordinate",
+    "atk": 125,
+    "efekTeks": "Kartu ini mendapat 50 ATK untuk setiap Bidak lawan di field.",
+    "efekId": "B21",
+    "soalId": "B21"
+  },
+  {
+    "id": 30,
+    "kode": "B22",
+    "nama": "Parabola Pursuit - Focus Hunter",
+    "tipe": "Bidak",
+    "afiliasi": "Coordinate",
+    "atk": 140,
+    "efekTeks": "Jika setelah kartu ini dipanggil Bidak lawan di field lebih banyak daripada Bidakmu, lawan menerima 300 damage.",
+    "efekId": "B22",
+    "soalId": "B22"
+  },
+  {
+    "id": 31,
+    "kode": "B23",
+    "nama": "Sigma Courier - Data Vector",
+    "tipe": "Bidak",
+    "afiliasi": "Statistics",
+    "atk": 105,
+    "efekTeks": "Tarik 1 kartu dari deck.",
+    "efekId": "B23",
+    "soalId": "B23"
+  },
+  {
+    "id": 32,
+    "kode": "B24",
+    "nama": "Circleback - Arc Reclaimer",
+    "tipe": "Bidak",
+    "afiliasi": "Circle",
+    "atk": 115,
+    "efekTeks": "Ambil 1 Spell dari Grave milikmu ke tangan.",
+    "efekId": "B24",
+    "soalId": "B24"
+  },
+  {
+    "id": 33,
+    "kode": "B25",
+    "nama": "Prime Divider - Factor Breaker",
+    "tipe": "Bidak",
+    "afiliasi": "Algebra",
+    "atk": 150,
+    "efekTeks": "Hancurkan satu Bidak lawan dengan ATK 130 atau kurang.",
+    "efekId": "B25",
+    "soalId": "B25"
+  },
+  {
+    "id": 34,
+    "kode": "B26",
+    "nama": "Sacrificial Vertex - Power Converter",
+    "tipe": "Bidak",
+    "afiliasi": "Solid Geometry",
+    "atk": 130,
+    "efekTeks": "Hancurkan satu Bidak milikmu yang lain; kartu ini mendapat ATK sebesar ATK korban.",
+    "efekId": "B26",
+    "soalId": "B26"
+  },
+  {
+    "id": 35,
+    "kode": "B27",
+    "nama": "Orbit Lock - Tempo Vector",
+    "tipe": "Bidak",
+    "afiliasi": "Vector",
+    "atk": 110,
+    "efekTeks": "Pilih satu Bidak lawan. Bidak itu tidak dapat menyerang pada giliran lawan berikutnya.",
+    "efekId": "B27",
+    "soalId": "B27"
+  },
+  {
+    "id": 36,
+    "kode": "B28",
+    "nama": "Mirror Scalar - Reflection Core",
+    "tipe": "Bidak",
+    "afiliasi": "Vector",
+    "atk": 120,
+    "efekTeks": "Pilih satu Bidak milikmu yang lain. ATK kartu ini menjadi sama dengan ATK Bidak tersebut.",
+    "efekId": "B28",
+    "soalId": "B28"
+  },
+  {
+    "id": 37,
+    "kode": "B29",
+    "nama": "Cosine Rhapsody - Double Arc",
+    "tipe": "Bidak",
+    "afiliasi": "Trigonometry",
+    "atk": 140,
+    "efekTeks": "Kartu ini dapat menyerang dua kali setiap giliran.",
+    "efekId": "B29",
+    "soalId": "B29"
+  },
+  {
+    "id": 38,
+    "kode": "B30",
+    "nama": "Aphelion - Last Orbit",
+    "tipe": "Bidak",
+    "afiliasi": "Circle",
+    "atk": 115,
+    "efekTeks": "Jika HP-mu tidak lebih banyak daripada HP lawan, kartu ini mendapat 200 ATK.",
+    "efekId": "B30",
+    "soalId": "B30"
+  },
+  {
+    "id": 39,
+    "kode": "B31",
+    "nama": "Tetrahedron Crush - Solid Reducer",
+    "tipe": "Bidak",
+    "afiliasi": "Solid Geometry",
+    "atk": 135,
+    "efekTeks": "Pilih satu Bidak lawan. ATK-nya berkurang 20%.",
+    "efekId": "B31",
+    "soalId": "B31"
+  },
+  {
+    "id": 40,
+    "kode": "B32",
+    "nama": "Geometric Mean - Archive Engine",
+    "tipe": "Bidak",
+    "afiliasi": "Statistics",
+    "atk": 120,
+    "efekTeks": "Kartu ini mendapat 50 ATK untuk setiap Spell di Grave milikmu.",
+    "efekId": "B32",
+    "soalId": "B32"
+  },
+  {
+    "id": 41,
+    "kode": "S09",
+    "nama": "Infinite Sequence",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Tarik 2 kartu dari deck.",
+    "efekId": "S09",
+    "soalId": null
+  },
+  {
+    "id": 42,
+    "kode": "S10",
+    "nama": "Second Chance",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Ambil 1 Bidak dari Grave milikmu ke tangan.",
+    "efekId": "S10",
+    "soalId": null
+  },
+  {
+    "id": 43,
+    "kode": "S11",
+    "nama": "Dilution Matrix",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Semua Bidak lawan kehilangan 60 ATK.",
+    "efekId": "S11",
+    "soalId": null
+  },
+  {
+    "id": 44,
+    "kode": "S12",
+    "nama": "Tangent Impact",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Lawan menerima 350 damage langsung.",
+    "efekId": "S12",
+    "soalId": null
+  },
+  {
+    "id": 45,
+    "kode": "S13",
+    "nama": "Area of Recovery",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Memulihkan 600 HP.",
+    "efekId": "S13",
+    "soalId": null
+  },
+  {
+    "id": 46,
+    "kode": "S14",
+    "nama": "Reflection Matrix",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Tukar ATK satu Bidakmu dengan ATK satu Bidak lawan.",
+    "efekId": "S14",
+    "soalId": null
+  },
+  {
+    "id": 47,
+    "kode": "S15",
+    "nama": "Absorption Principle",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Hancurkan satu Spell atau Domain lawan.",
+    "efekId": "S15",
+    "soalId": null
+  },
+  {
+    "id": 48,
+    "kode": "S16",
+    "nama": "Pythagorean Union",
+    "tipe": "Spell",
+    "atk": 0,
+    "efekTeks": "Semua Bidakmu mendapat 75 ATK dan kamu memulihkan 200 HP.",
+    "efekId": "S16",
+    "soalId": null
+  },
+  {
+    "id": 49,
+    "kode": "D02",
+    "nama": "Fractal Resonance",
+    "tipe": "Domain",
+    "atk": 0,
+    "efekTeks": "Semua Bidakmu yang ada di field dan yang dipanggil selanjutnya mendapat 50 ATK.",
+    "efekId": "D02",
+    "soalId": null
   }
 ]

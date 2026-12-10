@@ -1,7 +1,7 @@
 // Card effects keyed by effect ID. Shared game helpers are injected by the caller.
 window.MathraCardEffects = {
     async aktifkan(card, activePlayer, opponent, context) {
-        const { state, UI, log, hitungAfiliasi, punyaAfiliasi, pilihDariDaftar, hancurkanKartu } = context;
+        const { state, UI, log, hitungAfiliasi, punyaAfiliasi, pilihDariDaftar, hancurkanKartu, tarikKartu } = context;
                         switch(card.efekId) {
                             case "B01": card.atk += 250; log(`${card.nama} mendapat +250 ATK.`); break; 
                             case "B02": { // B02 Multigon: ada Circle lain di field -> ATK x2
@@ -169,6 +169,201 @@ window.MathraCardEffects = {
                             case "S07": activePlayer.hp += 1000; break; 
                             case "S08": if(activePlayer.hp <= 1500) opponent.hp = Math.floor(opponent.hp/2); else await UI.alert("HP Anda > 1500. Efek Gagal."); break;
                             case "D01": activePlayer.domainEuclid = true; log("!!! ROUND OF EUCLID - FATHER OF GEOMETRY DIAKTIFKAN !!!"); break;
+                            case "B17": {
+                                card.atk += 100;
+                                log(`${card.nama} mendapat +100 ATK.`);
+                                break;
+                            }
+                            case "B18": {
+                                const sekutu = activePlayer.field.filter(c => c.tipe === "Bidak").length;
+                                const bonus = sekutu * 50;
+                                card.atk += bonus;
+                                log(`${card.nama} mendapat +${bonus} ATK dari ${sekutu} Bidak lain.`);
+                                break;
+                            }
+                            case "B19": {
+                                const kandidat = opponent.field.filter(c => c.tipe === "Bidak");
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Bidak lawan untuk dilemahkan.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target B19: Gradient Void", "Pilih Bidak lawan untuk dikurangi 100 ATK.\n\nKetik nomor kartu:");
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                target.atk = Math.max(0, target.atk - 100);
+                                log(`${target.nama} kehilangan 100 ATK.`);
+                                break;
+                            }
+                            case "B20": {
+                                activePlayer.hp += 400;
+                                log(`${card.nama} memulihkan 400 HP untuk ${activePlayer.nama}.`);
+                                break;
+                            }
+                            case "B21": {
+                                const musuh = opponent.field.filter(c => c.tipe === "Bidak").length;
+                                const bonus = musuh * 50;
+                                card.atk += bonus;
+                                log(`${card.nama} mendapat +${bonus} ATK dari ${musuh} Bidak lawan.`);
+                                break;
+                            }
+                            case "B22": {
+                                const sekutu = activePlayer.field.filter(c => c.tipe === "Bidak").length + 1;
+                                const musuh = opponent.field.filter(c => c.tipe === "Bidak").length;
+                                if (musuh > sekutu) {
+                                    opponent.hp -= 300;
+                                    log(`${card.nama}: jumlah Bidak lawan tetap lebih banyak setelah dipanggil. ${opponent.nama} menerima 300 damage.`);
+                                } else {
+                                    log(`${card.nama}: jumlah Bidak lawan tidak lebih banyak setelah kartu ini dipanggil; tidak ada damage.`);
+                                }
+                                break;
+                            }
+                            case "B23": {
+                                const ditarik = tarikKartu(activePlayer, 1);
+                                log(ditarik ? `${card.nama}: ${activePlayer.nama} menarik 1 kartu tambahan.` : `${card.nama}: deck ${activePlayer.nama} sudah habis.`);
+                                break;
+                            }
+                            case "B24": {
+                                const kandidat = activePlayer.grave.filter(c => c.tipe === "Spell");
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Spell di Grave untuk diambil.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target B24: Circleback", "Pilih Spell dari Grave untuk dimasukkan ke tangan.\n\nKetik nomor kartu:");
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                activePlayer.hand.push(activePlayer.grave.splice(activePlayer.grave.indexOf(target), 1)[0]);
+                                activePlayer.handCount = activePlayer.hand.length;
+                                log(`${target.nama} kembali ke tangan ${activePlayer.nama}.`);
+                                break;
+                            }
+                            case "B25": {
+                                const kandidat = opponent.field.filter(c => c.tipe === "Bidak" && c.atk <= 130);
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Bidak lawan dengan ATK 130 atau kurang.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target B25: Prime Divider", "Pilih Bidak lawan dengan ATK 130 atau kurang untuk dihancurkan.\n\nKetik nomor kartu:", true);
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                if (hancurkanKartu(opponent, target)) log(`${target.nama} dihancurkan oleh ${card.nama}.`);
+                                break;
+                            }
+                            case "B26": {
+                                const kandidat = activePlayer.field.filter(c => c.tipe === "Bidak" && c !== card);
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Bidak lain untuk dikorbankan.`); break; }
+                                const korban = await pilihDariDaftar(kandidat, "Target B26: Sacrificial Vertex", "Pilih Bidak milikmu untuk dihancurkan dan diserap ATK-nya.\n\nKetik nomor kartu:", true);
+                                if (!korban) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                const atkKorban = korban.atk;
+                                if (hancurkanKartu(activePlayer, korban)) {
+                                    card.atk += atkKorban;
+                                    log(`${card.nama} menyerap ${atkKorban} ATK dari ${korban.nama}.`);
+                                } else {
+                                    log(`${korban.nama} tidak dapat dihancurkan; ATK ${card.nama} tidak berubah.`);
+                                }
+                                break;
+                            }
+                            case "B27": {
+                                const kandidat = opponent.field.filter(c => c.tipe === "Bidak");
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Bidak lawan untuk ditahan.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target B27: Orbit Lock", "Pilih Bidak lawan yang tidak dapat menyerang pada giliran berikutnya.\n\nKetik nomor kartu:");
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                target.cannotAttackTurn = state.turnCount + 1;
+                                log(`${target.nama} tidak dapat menyerang pada giliran lawan berikutnya.`);
+                                break;
+                            }
+                            case "B28": {
+                                const kandidat = activePlayer.field.filter(c => c.tipe === "Bidak" && c !== card);
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Bidak lain untuk ditiru.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target B28: Mirror Scalar", "Pilih Bidak milikmu; ATK kartu ini akan disamakan dengannya.\n\nKetik nomor kartu:");
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                card.atk = target.atk;
+                                log(`${card.nama} menyalin ATK ${target.nama}: ${card.atk}.`);
+                                break;
+                            }
+                            case "B29": {
+                                card.serangDua = true;
+                                log(`${card.nama} dapat menyerang dua kali setiap giliran.`);
+                                break;
+                            }
+                            case "B30": {
+                                if (activePlayer.hp <= opponent.hp) {
+                                    card.atk += 200;
+                                    log(`${card.nama} mendapat +200 ATK karena HP-mu tidak lebih banyak dari lawan.`);
+                                } else {
+                                    log(`${card.nama}: HP-mu lebih banyak dari lawan; bonus ATK tidak aktif.`);
+                                }
+                                break;
+                            }
+                            case "B31": {
+                                const kandidat = opponent.field.filter(c => c.tipe === "Bidak");
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Bidak lawan untuk dilemahkan.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target B31: Tetrahedron Crush", "Pilih Bidak lawan untuk mengurangi ATK-nya sebesar 20%.\n\nKetik nomor kartu:");
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                const pengurangan = Math.floor(target.atk * 0.2);
+                                target.atk -= pengurangan;
+                                log(`${target.nama} kehilangan ${pengurangan} ATK (20%).`);
+                                break;
+                            }
+                            case "B32": {
+                                const jumlahSpell = activePlayer.grave.filter(c => c.tipe === "Spell").length;
+                                const bonus = jumlahSpell * 50;
+                                card.atk += bonus;
+                                log(`${card.nama} mendapat +${bonus} ATK dari ${jumlahSpell} Spell di Grave.`);
+                                break;
+                            }
+                            case "S09": {
+                                const ditarik = tarikKartu(activePlayer, 2);
+                                log(`${activePlayer.nama} menarik ${ditarik} kartu dari ${card.nama}.`);
+                                break;
+                            }
+                            case "S10": {
+                                const kandidat = activePlayer.grave.filter(c => c.tipe === "Bidak");
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Bidak di Grave untuk diambil.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target S10: Second Chance", "Pilih Bidak dari Grave untuk dimasukkan ke tangan.\n\nKetik nomor kartu:");
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                activePlayer.hand.push(activePlayer.grave.splice(activePlayer.grave.indexOf(target), 1)[0]);
+                                activePlayer.handCount = activePlayer.hand.length;
+                                log(`${target.nama} kembali ke tangan ${activePlayer.nama}.`);
+                                break;
+                            }
+                            case "S11": {
+                                const musuh = opponent.field.filter(c => c.tipe === "Bidak");
+                                musuh.forEach(c => c.atk = Math.max(0, c.atk - 60));
+                                log(musuh.length ? `${card.nama}: ${musuh.length} Bidak lawan kehilangan 60 ATK.` : `${card.nama}: tidak ada Bidak lawan untuk dilemahkan.`);
+                                break;
+                            }
+                            case "S12": {
+                                opponent.hp -= 350;
+                                log(`${card.nama}: ${opponent.nama} menerima 350 damage langsung.`);
+                                break;
+                            }
+                            case "S13": {
+                                activePlayer.hp += 600;
+                                log(`${card.nama}: ${activePlayer.nama} memulihkan 600 HP.`);
+                                break;
+                            }
+                            case "S14": {
+                                const sekutu = activePlayer.field.filter(c => c.tipe === "Bidak");
+                                const musuh = opponent.field.filter(c => c.tipe === "Bidak");
+                                if (!sekutu.length || !musuh.length) { log(`${card.nama}: diperlukan Bidak di kedua field untuk menukar ATK.`); break; }
+                                const milikSaya = await pilihDariDaftar(sekutu, "Target S14: Reflection Matrix", "Pilih Bidak milikmu untuk ditukar ATK-nya.\n\nKetik nomor kartu:");
+                                if (!milikSaya) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                const milikLawan = await pilihDariDaftar(musuh, "Target S14: Reflection Matrix", "Pilih Bidak lawan untuk ditukar ATK-nya.\n\nKetik nomor kartu:");
+                                if (!milikLawan) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                [milikSaya.atk, milikLawan.atk] = [milikLawan.atk, milikSaya.atk];
+                                log(`${card.nama} menukar ATK ${milikSaya.nama} dan ${milikLawan.nama}.`);
+                                break;
+                            }
+                            case "S15": {
+                                const kandidat = opponent.field.filter(c => c.tipe === "Spell" || c.tipe === "Domain");
+                                if (!kandidat.length) { log(`${card.nama}: tidak ada Spell atau Domain lawan untuk dihancurkan.`); break; }
+                                const target = await pilihDariDaftar(kandidat, "Target S15: Absorption Principle", "Pilih Spell atau Domain lawan untuk dihancurkan.\n\nKetik nomor kartu:", true);
+                                if (!target) { log(`Pemilihan target dibatalkan. Efek ${card.nama} hangus.`); break; }
+                                if (hancurkanKartu(opponent, target)) log(`${target.nama} dihancurkan oleh ${card.nama}.`);
+                                break;
+                            }
+                            case "S16": {
+                                const sekutu = activePlayer.field.filter(c => c.tipe === "Bidak");
+                                sekutu.forEach(c => c.atk += 75);
+                                activePlayer.hp += 200;
+                                log(`${card.nama}: ${sekutu.length} Bidak mendapat +75 ATK dan ${activePlayer.nama} memulihkan 200 HP.`);
+                                break;
+                            }
+                            case "D02": {
+                                activePlayer.domainHarmonic = true;
+                                const sekutu = activePlayer.field.filter(c => c.tipe === "Bidak");
+                                sekutu.forEach(c => c.atk += 50);
+                                log(`${card.nama}: Bidakmu yang ada dan yang dipanggil selanjutnya mendapat +50 ATK.`);
+                                break;
+                            }
                         }
     }
 };

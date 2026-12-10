@@ -188,6 +188,70 @@ window.MathraCardQuestions = {
                         soalTeks = `Tentukan panjang dari vektor hasil perkalian silang |<b>u</b> × <b>v</b>| pada gambar:<br><br><b>u</b> × <b>v</b> = ${drawVektor3D(vx, vy, vz)}`;
                         jawabanKunci = base.r * k;
                         
+                    } else if (card.soalId === "B17") {
+                        soalTeks = "Tentukan nilai x dari persamaan 3x + 6 = 21.";
+                        jawabanKunci = 5;
+
+                    } else if (card.soalId === "B18") {
+                        soalTeks = "Barisan aritmetika dimulai dari 4 dengan beda 3. Berapakah suku ke-6?";
+                        jawabanKunci = 19;
+
+                    } else if (card.soalId === "B19") {
+                        soalTeks = "Hitung nilai 2³ + 3².";
+                        jawabanKunci = 17;
+
+                    } else if (card.soalId === "B20") {
+                        soalTeks = "Sebuah persegi panjang memiliki panjang 8 cm dan lebar 5 cm. Berapakah luasnya dalam cm²?";
+                        jawabanKunci = 40;
+
+                    } else if (card.soalId === "B21") {
+                        soalTeks = "Segitiga memiliki panjang sisi 5 cm, 6 cm, dan 7 cm. Berapakah kelilingnya dalam cm?";
+                        jawabanKunci = 18;
+
+                    } else if (card.soalId === "B22") {
+                        soalTeks = "Segitiga siku-siku memiliki sisi tegak 6 cm dan 8 cm. Berapakah panjang sisi miringnya?";
+                        jawabanKunci = 10;
+
+                    } else if (card.soalId === "B23") {
+                        soalTeks = "Berapa rata-rata dari 6, 8, dan 10?";
+                        jawabanKunci = 8;
+
+                    } else if (card.soalId === "B24") {
+                        soalTeks = "Lingkaran berdiameter 14 cm. Hitung kelilingnya dengan π = 22/7.";
+                        jawabanKunci = 44;
+
+                    } else if (card.soalId === "B25") {
+                        soalTeks = "Akar terbesar dari persamaan x² + x − 6 = 0 adalah berapa?";
+                        jawabanKunci = 2;
+
+                    } else if (card.soalId === "B26") {
+                        soalTeks = "Tentukan gradien garis yang melalui titik (1, 2) dan (5, 10).";
+                        jawabanKunci = 2;
+
+                    } else if (card.soalId === "B27") {
+                        soalTeks = "Perbandingan dua bagian adalah 2 : 3. Jika jumlahnya 25, berapakah nilai bagian yang pertama?";
+                        jawabanKunci = 10;
+
+                    } else if (card.soalId === "B28") {
+                        soalTeks = "Dua sudut segitiga adalah 45° dan 65°. Berapakah besar sudut ketiga?";
+                        jawabanKunci = 70;
+
+                    } else if (card.soalId === "B29") {
+                        soalTeks = "Segitiga memiliki alas 12 cm dan tinggi 5 cm. Berapakah luasnya dalam cm²?";
+                        jawabanKunci = 30;
+
+                    } else if (card.soalId === "B30") {
+                        soalTeks = "Tentukan panjang vektor (3, 4).";
+                        jawabanKunci = 5;
+
+                    } else if (card.soalId === "B31") {
+                        soalTeks = "Akar terkecil dari persamaan x² − 7x + 12 = 0 adalah berapa?";
+                        jawabanKunci = 3;
+
+                    } else if (card.soalId === "B32") {
+                        soalTeks = "Hitung 60% dari 50.";
+                        jawabanKunci = 30;
+
                     } else {
                         let tipeSoal = Math.floor(Math.random() * 4); 
                         let rusuk = Math.floor(Math.random() * 4) + 2;
