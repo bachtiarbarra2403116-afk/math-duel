@@ -236,6 +236,21 @@
         .hand-card-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
         .hand-card-actions button { flex: 0 0 auto; }
         #hand-modal [hidden] { display: none !important; }
+        .deck-builder-content { width: min(96%, 980px); max-width: 980px; height: min(90vh, 820px); text-align: left; }
+        .deck-builder-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .deck-builder-summary p { margin: 0 0 8px; }
+        #deck-builder-count { flex: 0 0 auto; color: #ffd76a; font-weight: 800; }
+        #deck-builder-status { min-height: 1.4em; margin: 0 0 8px; color: #f0d58a; }
+        .deck-builder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; min-height: 0; flex: 1; overflow-y: auto; padding: 4px; }
+        .deck-choice { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px; text-align: left; border: 2px solid #8a6b32; background: linear-gradient(145deg, #30251b, #1a140f); }
+        .deck-choice.k-bidak { color: #e4f3ff; border-color: #77a9d0; background: linear-gradient(145deg, #234b67, #142b3c); }
+        .deck-choice.k-spell { color: #e2f5e9; border-color: #86b896; background: linear-gradient(145deg, #24543b, #142d20); }
+        .deck-choice.k-domain { color: #fff1c4; border-color: #f2ca4c; background: linear-gradient(145deg, #72551e, #3e2d10); }
+        .deck-choice[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #ffd76a, 0 0 12px rgba(255,215,106,.35); }
+        .deck-choice:disabled { opacity: .48; cursor: not-allowed; filter: none; transform: none; }
+        .deck-choice-name { font-weight: 800; line-height: 1.2; }
+        .deck-choice-type { font-size: .82em; opacity: .85; }
+        .deck-choice-effect { font-size: .88em; line-height: 1.25; color: #dcd0bc; }
         #hand-modal { align-items: flex-end; padding: 12px; background: transparent; backdrop-filter: none; pointer-events: none; }
         #hand-modal.show { pointer-events: none; }
         #hand-modal .modal-content { width: min(94%, 860px); height: 220px; max-height: 220px; margin-bottom: 8px; padding: 10px;
@@ -277,6 +292,9 @@
             #hand-modal .modal-content { width: 100%; height: 178px; max-height: 178px; margin-bottom: 0; padding: 8px; }
             #hand-modal .hand-card-list, #hand-modal .hand-card-detail { height: 94px; flex-basis: 94px; }
             #hand-modal .hand-card-list { grid-auto-columns: minmax(120px, 1fr); gap: 8px; }
+            #deck-builder-modal .modal-content { width: 100%; height: 94vh; max-height: 94vh; padding: 12px; }
+            .deck-builder-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
+            .deck-choice { padding: 8px; }
         }
         @media screen and (max-height: 600px) and (orientation: landscape) {
             :root { --u: 0.55px; }
@@ -533,6 +551,22 @@
         </div>
     </div>
 
+    <div id="deck-builder-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="deck-builder-title">
+        <div class="modal-content deck-builder-content">
+            <h3 id="deck-builder-title">Susun Deck</h3>
+            <div class="deck-builder-summary">
+                <p>Pilih 5–25 kartu. Setiap kartu hanya dapat dipilih satu kali.</p>
+                <strong id="deck-builder-count">0 / 25</strong>
+            </div>
+            <p id="deck-builder-status" role="status">Pilih kartu untuk membentuk deck.</p>
+            <div id="deck-builder-cards" class="deck-builder-grid"></div>
+            <div class="modal-buttons" style="margin-top: 10px;">
+                <button class="btn-cancel" onclick="tutupPenyusunDeck()">Batal</button>
+                <button class="btn-ok" onclick="simpanPenyusunDeck()">Simpan Deck</button>
+            </div>
+        </div>
+    </div>
+
     <div id="landing-page" class="landing-container">
         <div class="fan" aria-hidden="true">
             <div class="card k-spell" data-kode="S06"><h4>Addition Property</h4><p><b>SPELL</b></p><small>Spell</small></div>
@@ -550,6 +584,8 @@
                 <option value="online">Vs Player Online</option>
             </select>
             <input type="text" id="input-p1" placeholder="Nama kamu" maxlength="24">
+            <button id="build-deck-btn" class="start-btn" onclick="bukaPenyusunDeck()">Susun Deck</button>
+            <p id="deck-summary" role="status" style="margin:-6px 0 4px; color:#f0d58a;">Pilih 5–25 kartu untuk deck kamu.</p>
             <div id="solo-options">
                 <label for="bot-difficulty" style="color:#f0d58a;">Level bot</label>
                 <select id="bot-difficulty" style="padding:8px; border-radius:8px; border:1px solid var(--gold-border); background:#20170f; color:#ffd76a; font:inherit;">
@@ -745,6 +781,125 @@
         }
 
         let masterDeckList = [{"id":0,"kode":"B01","nama":"Sinner - Sinus of Trigonometry","tipe":"Bidak","afiliasi":"Trigonometry","atk":80,"efekTeks":"Serangan kartu ini bertambah sebanyak 250 poin.","efekId":"B01","soalId":"B01"},{"id":1,"kode":"B02","nama":"Multigon - The Former Circle","tipe":"Bidak","afiliasi":"Circle","atk":150,"efekTeks":"Jika terdapat kartu dengan afiliasi \"Circle\" di field milikmu, serangan kartu ini meningkat menjadi 2 kali lipat.","efekId":"B02","soalId":"B02"},{"id":2,"kode":"B03","nama":"Quatro - A Quarter Segment of Circle","tipe":"Bidak","afiliasi":"Circle","atk":80,"efekTeks":"Ketika field musuh kosong, nilai serangan kartu ini menjadi 4 kali lipat serangan dasarnya. Ketika selesai menyerang, kartu ini akan hancur.","efekId":"B03","soalId":"B03"},{"id":3,"kode":"B04","nama":"Cosmos - Cosinus of Trigonometry","tipe":"Bidak","afiliasi":"Trigonometry","atk":70,"efekTeks":"Serangan kartu ini bertambah sebanyak 300 poin.","efekId":"B04","soalId":"B04"},{"id":4,"kode":"B05","nama":"Tango - Tangen of Trigonometry","tipe":"Bidak","afiliasi":"Trigonometry","atk":90,"efekTeks":"Jika kamu memiliki kartu Sinner - Sinus of Trigonometry dan Cosmos - Cosinus of Trigonometry di field milikmu, kartu ini bisa menyerang 2 kali dengan serangan yang digandakan.","efekId":"B05","soalId":"B05"},{"id":5,"kode":"B06","nama":"Monos - Pythagoras of Trigonometry","tipe":"Bidak","afiliasi":"Trigonometry","atk":90,"efekTeks":"Ketika terdapat kartu afiliasi \"Trigonometry\" (selain kartu ini) di field milikmu, kamu bisa memilih salah satu kartu milikmu dan menambahkan nilai serangan kartu tersebut ke kartu ini.","efekId":"B06","soalId":"B06"},{"id":6,"kode":"B07","nama":"Biggon - The Huge Circle","tipe":"Bidak","afiliasi":"Circle","atk":110,"efekTeks":"Kamu bisa memilih satu kartu afiliasi \"Circle\" milikmu dan meningkatkan nilai serangannya sebanyak 150 poin.","efekId":"B07","soalId":"B07"},{"id":7,"kode":"B08","nama":"Arlentin - Common Tangen of Circle","tipe":"Bidak","afiliasi":"Circle","atk":100,"efekTeks":"Kartu ini tidak dapat hancur ketika diserang.","efekId":"B08","soalId":"B08"},{"id":8,"kode":"B09","nama":"Verdict - The Magnitude of Geometry","tipe":"Bidak","afiliasi":"Vector","atk":100,"efekTeks":"Kamu bisa membuat semua kartu di field milikmu memperoleh 100 poin serangan tambahan.","efekId":"B09","soalId":"B09"},{"id":9,"kode":"B10","nama":"Cordpot - The Dot Product Vector","tipe":"Bidak","afiliasi":"Vector","atk":180,"efekTeks":"Kamu bisa membuat nilai serangan semua kartu di field milik lawanmu berkurang sebanyak 85 poin.","efekId":"B10","soalId":"B10"},{"id":10,"kode":"B11","nama":"Aquino - Finest Circle Equation","tipe":"Bidak","afiliasi":"Circle","atk":40,"efekTeks":"Kamu bisa memilih satu kartu afiliasi \"Circle\" milikmu dan menghancurkannya, kemudian memberikan serangan langsung ke lawan sesuai dengan nilai serangan kartu Circle yang dihancurkan.","efekId":"B11","soalId":"B11"},{"id":11,"kode":"B12","nama":"Dimipton - The Pair Point","tipe":"Bidak","afiliasi":null,"atk":90,"efekTeks":"Jika di field musuh hanya ada dua bidak, semua bidak milikmu mendapatkan 150 poin serangan.","efekId":"B12","soalId":"B12"},{"id":12,"kode":"B13","nama":"Arlenext - External Tangen of Circle","tipe":"Bidak","afiliasi":"Circle","atk":140,"efekTeks":"Sekali dalam permainan, semua kartu afiliasi \"Circle\" milikmu tidak dapat hancur ketika diserang. Kartu ini mendapat 50 serangan tambahan.","efekId":"B13","soalId":"B13"},{"id":13,"kode":"B14","nama":"Gennat - Tangent of Circle","tipe":"Bidak","afiliasi":"Circle","atk":150,"efekTeks":"Kartu ini mendapatkan 80 serangan tambahan untuk setiap kartu afiliasi \"Circle\" di field milikmu (termasuk kartu ini).","efekId":"B14","soalId":"B14"},{"id":14,"kode":"B15","nama":"Darius - Radian of Circle","tipe":"Bidak","afiliasi":"Circle","atk":130,"efekTeks":"Nilai serangan kartu ini akan bertambah sebanyak 5% dari nyawamu saat ini.","efekId":"B15","soalId":"B15"},{"id":15,"kode":"B16","nama":"Duoslum - A Modulus Vector","tipe":"Bidak","afiliasi":"Vector","atk":140,"efekTeks":"Jika kamu memiliki Verdict - The Magnitude of Geometry dan Cordpot - The Dot Product Vector di field milikmu, kamu bisa menghancurkan semua bidak milik lawanmu. Kamu tidak menyerang pada giliran kamu mengaktifkan kartu ini.","efekId":"B16","soalId":"B16"},{"id":16,"kode":"S01","nama":"Pythagoras Theorem","tipe":"Spell","atk":0,"efekTeks":"Proyeksi Bidang: Semua kartu afiliasi \"Trigonometry\" di field milikmu mendapat 200 ATK.","efekId":"S01","soalId":null},{"id":17,"kode":"S02","nama":"Thales Theorem","tipe":"Spell","atk":0,"efekTeks":"Prinsip Volume: Semua kartu afiliasi \"Circle\" di field milikmu mendapat 200 ATK.","efekId":"S02","soalId":null},{"id":18,"kode":"S03","nama":"Parallegoram Area Theorem","tipe":"Spell","atk":0,"efekTeks":"Menyeberang ruang: Pilih satu kartu afiliasi \"Trigonometry\" di field milikmu, kartu itu mendapat 180 ATK.","efekId":"S03","soalId":null},{"id":19,"kode":"S04","nama":"Angle Bisector Theorem","tipe":"Spell","atk":0,"efekTeks":"Ekspansi Massa: Pilih satu kartu afiliasi \"Circle\" di field milikmu, ATK kartu itu menjadi 2x lipat.","efekId":"S04","soalId":null},{"id":20,"kode":"S05","nama":"Inscribed Angle Theorem","tipe":"Spell","atk":0,"efekTeks":"Kompresi Ruang: ATK satu Bidak Lawan akan dipotong menjadi setengahnya (50%).","efekId":"S05","soalId":null},{"id":21,"kode":"S06","nama":"Addition Property","tipe":"Spell","atk":0,"efekTeks":"Memulihkan 800 HP.","efekId":"S06","soalId":null},{"id":22,"kode":"S07","nama":"Commutative Property","tipe":"Spell","atk":0,"efekTeks":"Memulihkan 1000 HP seketika.","efekId":"S07","soalId":null},{"id":23,"kode":"S08","nama":"Half Life","tipe":"Spell","atk":0,"efekTeks":"Buat nyawa lawan menjadi SETENGAH! (Syarat: HP-mu harus <= 1500).","efekId":"S08","soalId":null},{"id":24,"kode":"D01","nama":"Round of Euclid - Father of Geometry","tipe":"Domain","atk":0,"efekTeks":"Semua bidakmu tidak bisa hancur. Di setiap akhir giliranmu, pilih satu bidak untuk dihancurkan atau hancurkan kartu ini.","efekId":"D01","soalId":null}];
+        const MIN_DECK_SIZE = 5;
+        const MAX_DECK_SIZE = 25;
+        let selectedDeckCodes = [];
+        let deckBuilderCodes = [];
+        let deckLocked = false;
+
+        function semuaKodeKartu() {
+            return masterDeckList.map(card => card.kode);
+        }
+
+        function kodeDeckBawaan() {
+            return semuaKodeKartu().slice(0, MAX_DECK_SIZE);
+        }
+
+        function validasiDeck(kodeKartu) {
+            if (!Array.isArray(kodeKartu)) return "Deck tidak valid.";
+            if (kodeKartu.length < MIN_DECK_SIZE) return `Pilih minimal ${MIN_DECK_SIZE} kartu.`;
+            if (kodeKartu.length > MAX_DECK_SIZE) return `Deck maksimal ${MAX_DECK_SIZE} kartu.`;
+            if (new Set(kodeKartu).size !== kodeKartu.length) return "Deck tidak boleh berisi kartu duplikat.";
+            const kodeTersedia = new Set(semuaKodeKartu());
+            if (kodeKartu.some(kode => !kodeTersedia.has(kode))) return "Deck berisi kartu yang tidak tersedia.";
+            return "";
+        }
+
+        function perbaruiRingkasanDeck() {
+            const summary = document.getElementById('deck-summary');
+            const button = document.getElementById('build-deck-btn');
+            if (summary) {
+                summary.textContent = selectedDeckCodes.length >= MIN_DECK_SIZE
+                    ? `Deck siap: ${selectedDeckCodes.length} / ${MAX_DECK_SIZE} kartu.`
+                    : `Pilih minimal ${MIN_DECK_SIZE} kartu untuk deck kamu.`;
+            }
+            if (button) button.disabled = deckLocked;
+        }
+
+        function renderPenyusunDeck() {
+            const grid = document.getElementById('deck-builder-cards');
+            const count = document.getElementById('deck-builder-count');
+            const status = document.getElementById('deck-builder-status');
+            const terpilih = new Set(deckBuilderCodes);
+            grid.replaceChildren();
+            count.textContent = `${deckBuilderCodes.length} / ${MAX_DECK_SIZE}`;
+            if (deckBuilderCodes.length < MIN_DECK_SIZE) {
+                status.textContent = `Pilih ${MIN_DECK_SIZE - deckBuilderCodes.length} kartu lagi.`;
+            } else if (deckBuilderCodes.length === MAX_DECK_SIZE) {
+                status.textContent = "Jumlah maksimal kartu sudah tercapai.";
+            } else {
+                status.textContent = "Deck memenuhi jumlah minimum; kamu masih bisa menambah kartu.";
+            }
+
+            masterDeckList.forEach(card => {
+                const button = document.createElement('button');
+                const tipe = card.tipe.toLowerCase();
+                const isSelected = terpilih.has(card.kode);
+                button.type = 'button';
+                button.className = `deck-choice k-${tipe}`;
+                button.setAttribute('aria-pressed', String(isSelected));
+                button.disabled = !isSelected && deckBuilderCodes.length >= MAX_DECK_SIZE;
+
+                const name = document.createElement('span');
+                name.className = 'deck-choice-name';
+                name.textContent = card.nama;
+                const type = document.createElement('span');
+                type.className = 'deck-choice-type';
+                type.textContent = `${card.kode} · ${card.tipe}${card.tipe === "Bidak" ? ` · ATK ${card.atk}` : ""}`;
+                const effect = document.createElement('span');
+                effect.className = 'deck-choice-effect';
+                effect.textContent = card.efekTeks || "Tidak ada efek khusus.";
+                const selection = document.createElement('span');
+                selection.textContent = isSelected ? "Dipilih ✓" : "Tambah ke deck";
+                button.append(name, type, effect, selection);
+                button.addEventListener('click', () => {
+                    if (isSelected) {
+                        deckBuilderCodes = deckBuilderCodes.filter(kode => kode !== card.kode);
+                    } else if (deckBuilderCodes.length < MAX_DECK_SIZE) {
+                        deckBuilderCodes.push(card.kode);
+                    }
+                    renderPenyusunDeck();
+                });
+                grid.appendChild(button);
+            });
+        }
+
+        function bukaPenyusunDeck() {
+            if (deckLocked) return;
+            deckBuilderCodes = [...selectedDeckCodes];
+            renderPenyusunDeck();
+            const modal = document.getElementById('deck-builder-modal');
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function tutupPenyusunDeck() {
+            const modal = document.getElementById('deck-builder-modal');
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        function simpanPenyusunDeck() {
+            const error = validasiDeck(deckBuilderCodes);
+            const status = document.getElementById('deck-builder-status');
+            if (error) {
+                status.textContent = error;
+                return;
+            }
+            selectedDeckCodes = [...deckBuilderCodes];
+            perbaruiRingkasanDeck();
+            tutupPenyusunDeck();
+        }
+
+        function pastikanDeckSiap() {
+            const error = validasiDeck(selectedDeckCodes);
+            if (error) {
+                bukaPenyusunDeck();
+                document.getElementById('deck-builder-status').textContent = error;
+                return false;
+            }
+            return true;
+        }
 
         // ===== AFILIASI (v4) =====
         // Sumber utama: field "afiliasi" di deck.json. Peta di bawah hanya cadangan
@@ -815,21 +970,23 @@
             return jumlahDitarik;
         }
 
-        function buatStatePrivatAwalOnline() {
-            const pemain = buatPemain('Pemain');
+        function buatStatePrivatAwalOnline(kodeKartu = selectedDeckCodes) {
+            const pemain = buatPemain('Pemain', kodeKartu);
             kocokDeck(pemain.deck);
             tarikKartu(pemain, 5);
             return { deck: pemain.deck, hand: pemain.hand, lastDrawnTurnCount: 1 };
         }
 
-        function buatDeck() {             let d = JSON.parse(JSON.stringify(masterDeckList)); 
-            d.forEach(c => { 
-                c.hasAttacked = 0; 
-                c.slotIndex = null; 
-                c.baseAtk = c.atk; 
-                if (c.tipe === "Bidak" && !c.afiliasi) c.afiliasi = AFILIASI_CADANGAN[c.kode] || null;
-            }); 
-            return d; 
+        function buatDeck(kodeKartu = kodeDeckBawaan()) {
+            const error = validasiDeck(kodeKartu);
+            if (error) throw new Error(error);
+            const kartuByKode = new Map(masterDeckList.map(card => [card.kode, card]));
+            return kodeKartu.map(kode => {
+                const card = { ...kartuByKode.get(kode), hasAttacked: 0, slotIndex: null };
+                card.baseAtk = card.atk;
+                if (card.tipe === "Bidak" && !card.afiliasi) card.afiliasi = AFILIASI_CADANGAN[card.kode] || null;
+                return card;
+            });
         }
 
 
@@ -855,18 +1012,18 @@
 
         function pilihSlotKosong(idx) { if (placementResolve) placementResolve(idx); }
 
-        function buatPemain(nama) {
+        function buatPemain(nama, kodeKartu = kodeDeckBawaan()) {
             return {
-                nama, hp: 5000, deck: buatDeck(), hand: [], deckCount: 25, handCount: 0,
+                nama, hp: 5000, deck: buatDeck(kodeKartu), hand: [], deckCount: 25, handCount: 0,
                 field: [], grave: [], domainEuclid: false, hasSummonedBidak: false,
                 qAttempted: 0, qCorrect: 0
             };
         }
 
-        function siapkanPertandingan(nama1, nama2) {
+        function siapkanPertandingan(nama1, nama2, deckP1 = kodeDeckBawaan(), deckP2 = kodeDeckBawaan()) {
             state = {
                 isGameOver: false, turn: 1, turnCount: 1, deckLossPlayer: null,
-                p1: buatPemain(nama1), p2: buatPemain(nama2)
+                p1: buatPemain(nama1, deckP1), p2: buatPemain(nama2, deckP2)
             };
             [state.p1, state.p2].forEach(pemain => {
                 kocokDeck(pemain.deck);
@@ -897,10 +1054,11 @@
         }
 
         function mulaiPermainan() {
+            if (!pastikanDeckSiap()) return;
             const nama = document.getElementById('input-p1').value.trim() || 'Pemain 1';
             gameMode = 'solo';
             botDifficulty = document.getElementById('bot-difficulty').value;
-            siapkanPertandingan(nama, 'Bot');
+            siapkanPertandingan(nama, 'Bot', selectedDeckCodes);
             tampilkanArena();
             log(`Pertandingan dimulai: ${state.p1.nama} vs ${state.p2.nama}.`);
             log(`${state.p1.nama} dan ${state.p2.nama} masing-masing menarik 5 kartu awal.`);
@@ -1128,6 +1286,7 @@
         }
 
         async function buatRoomOnline() {
+            if (!pastikanDeckSiap()) return;
             try {
                 await masukFirebase();
                 gameMode = 'online';
@@ -1155,6 +1314,8 @@
                     errorShown: false, lastDrawnTurnCount: null
                 });
                 document.getElementById('room-code-input').value = code;
+                deckLocked = true;
+                perbaruiRingkasanDeck();
                 setOnlineStatus(`Room ${code} dibuat. Bagikan kode ini kepada lawan.`);
                 document.getElementById('start-online-btn').style.display = 'none';
                 dengarkanRoomOnline();
@@ -1164,6 +1325,7 @@
         }
 
         async function gabungRoomOnline() {
+            if (!pastikanDeckSiap()) return;
             try {
                 const code = document.getElementById('room-code-input').value.trim().toUpperCase();
                 if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) throw new Error('Masukkan kode room 6 karakter yang valid.');
@@ -1182,8 +1344,9 @@
                 const name = document.getElementById('input-p1').value.trim() || 'Pemain 2';
                 await roomRef.child('guestUid').set(onlineGame.uid);
                 await roomRef.child('guestName').set(name);
-                const privateState = buatStatePrivatAwalOnline();
+                const privateState = buatStatePrivatAwalOnline(selectedDeckCodes);
                 await roomRef.child(`private/${onlineGame.uid}`).set(privateState);
+                await roomRef.child('guestDeckSize').set(selectedDeckCodes.length);
                 await roomRef.child('guestReady').set(true);
                 Object.assign(onlineGame, {
                     roomRef, roomCode: code, playerNum: 2, hostUid: details[0].val(),
@@ -1192,6 +1355,8 @@
                     latestState: null, arenaShown: false, gameOverAnnounced: false,
                     errorShown: false, lastDrawnTurnCount: null
                 });
+                deckLocked = true;
+                perbaruiRingkasanDeck();
                 setOnlineStatus(`Bergabung ke room ${code}. Menunggu host memulai pertandingan.`);
                 dengarkanRoomOnline();
             } catch (error) {
@@ -1201,17 +1366,26 @@
 
         async function mulaiPertandinganOnline() {
             try {
+                if (!pastikanDeckSiap()) return;
                 if (onlineGame.playerNum !== 1 || !onlineGame.guestUid || onlineGame.status !== 'waiting') {
                     throw new Error('Tunggu sampai pemain kedua bergabung.');
                 }
                 const nama1 = document.getElementById('input-p1').value.trim() || 'Pemain 1';
                 const nama2 = (await onlineGame.roomRef.child('guestName').once('value')).val() || 'Pemain 2';
-                const guestReadySnapshot = await onlineGame.roomRef.child('guestReady').once('value');
-                if (guestReadySnapshot.val() !== true) {
+                const [guestReadySnapshot, guestDeckSizeSnapshot] = await Promise.all([
+                    onlineGame.roomRef.child('guestReady').once('value'),
+                    onlineGame.roomRef.child('guestDeckSize').once('value')
+                ]);
+                const guestDeckSize = guestDeckSizeSnapshot.val();
+                if (guestReadySnapshot.val() !== true ||
+                    !Number.isInteger(guestDeckSize) ||
+                    guestDeckSize < MIN_DECK_SIZE ||
+                    guestDeckSize > MAX_DECK_SIZE) {
                     throw new Error('Deck awal Pemain 2 belum siap. Minta Pemain 2 bergabung ulang, lalu coba lagi.');
                 }
                 gameMode = 'online';
-                siapkanPertandingan(nama1, nama2);
+                const deckP2Placeholder = semuaKodeKartu().slice(0, guestDeckSize);
+                siapkanPertandingan(nama1, nama2, selectedDeckCodes, deckP2Placeholder);
                 onlineGame.privateState = { deck: state.p1.deck, hand: state.p1.hand, lastDrawnTurnCount: 1 };
                 onlineGame.privateInitialized = true;
                 onlineGame.lastDrawnTurnCount = 1;
@@ -2005,6 +2179,8 @@
                 let kembaliKeMenu = await UI.confirm("Apakah Anda ingin kembali ke Halaman Awal untuk memulai pertandingan baru?", "Main Lagi");
                 
                 if (kembaliKeMenu) {
+                    deckLocked = false;
+                    perbaruiRingkasanDeck();
                     if (gameMode === 'online') {
                         lepasListenerOnline();
                         onlineGame.roomRef = null;
