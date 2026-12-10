@@ -157,14 +157,24 @@
             --c1: #e6f0dd; --c2: #b5cfae; --a1: #1f7050; --a2: #07231a; --tag: #1f5a3e; border-color: #86b896;
             --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='rgb(155,227,184)' stroke-width='1.6'><circle cx='32' cy='32' r='22' stroke-dasharray='3 4'/><path d='M32 6C34 24 40 30 58 32C40 34 34 40 32 58C30 40 24 34 6 32C24 30 30 24 32 6Z' fill='rgb(155,227,184)' fill-opacity='.28'/></svg>") center/64% no-repeat;
         }
+        .card.k-bidak {
+            --c1: #e4edf5; --c2: #a9c5df; --a1: #387ca8; --a2: #102c43; --tag: #244f70;
+            border-color: #77a9d0;
+        }
         .slot-yellow .card, .card.k-domain {
             --c1: #fbe9ae; --c2: #dcae4c; --a1: #94620e; --a2: #2a1804; --tag: #7a4e08; border-color: #f2ca4c;
             --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='rgb(255,215,106)' stroke-width='1.6' stroke-linecap='round'><circle cx='32' cy='32' r='22' stroke-opacity='.6'/><ellipse cx='32' cy='32' rx='22' ry='8' stroke-opacity='.6'/><path d='M32 32V6M32 32L54 44M32 32L10 44'/></svg>") center/64% no-repeat;
         }
         .card h4 { order: 1; margin: 0; padding: calc(3 * var(--u)); min-height: calc(28 * var(--u)); display: flex; align-items: center; justify-content: center; font-size: calc(11 * var(--u)); line-height: 1.1; font-weight: 800; color: #f4ecd8; background: linear-gradient(#4b3624, #2a1c11); border-bottom: 1px solid var(--gold-border); transition: 0.4s; }
+        .card.k-bidak h4 { background: linear-gradient(#315d7a, #1b3448); border-color: #77a9d0; }
+        .card.k-spell h4 { background: linear-gradient(#286348, #153b2a); border-color: #86b896; }
+        .card.k-domain h4 { background: linear-gradient(#8a6015, #523708); border-color: #f2ca4c; }
         .card::before { content: ""; order: 2; flex: 1; margin: calc(3 * var(--u)); border: 1px solid rgba(184,134,11,.85); border-radius: calc(3 * var(--u)); background: var(--art), radial-gradient(circle at 50% 40%, var(--a1), var(--a2)); transition: 0.4s; }
         
         .card p { order: 3; position: relative; z-index: 1; margin: calc(-11 * var(--u)) auto 0; padding: calc(3 * var(--u)) calc(9 * var(--u)); font-family: var(--f-title); font-weight: 800; font-size: calc(10.5 * var(--u)); line-height: 1.25; color: #ffd76a; background: #1a120b; border: 1px solid var(--gold-border); border-radius: 8px; transition: 0.4s; }
+        .card.k-bidak p { color: #c6e7ff; border-color: #77a9d0; }
+        .card.k-spell p { color: #b9f0cf; border-color: #86b896; }
+        .card.k-domain p { color: #ffe28a; border-color: #f2ca4c; }
         
         .card small { order: 4; padding: calc(2 * var(--u)) 0 calc(3 * var(--u)); font-size: calc(9.5 * var(--u)); font-weight: 800; letter-spacing: .05em; color: var(--tag); transition: 0.4s; }
         .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.5) 50%, transparent 65%); transform: translateX(-130%); }
@@ -506,10 +516,15 @@
         }
         body.light-mode .slot-green .card, body.light-mode .card.k-spell { --c1: #eefaf1; --c2: #9fdcb4; --a1: #3fb27a; --a2: #0d4a2e; --tag: #14653c; border-color: #2a8f54; }
         body.light-mode .slot-yellow .card, body.light-mode .card.k-domain { --c1: #fff4c6; --c2: #f0bd45; --a1: #e0a020; --a2: #7a4604; --tag: #7a4200; border-color: #c58a10; }
+        body.light-mode .card.k-bidak { --c1: #edf6fc; --c2: #a9d0e8; --a1: #4a9ac4; --a2: #17435e; --tag: #1c5678; border-color: #397fa6; }
         body.light-mode .card h4 { background: linear-gradient(#7a4f2a, #43280f); color: #fff4d6; border-color: #b8860b; }
-        body.light-mode .slot-green .card h4, body.light-mode .card.k-spell h4 { background: linear-gradient(#2f8a5c, #14502f); }
-        body.light-mode .slot-yellow .card h4, body.light-mode .card.k-domain h4 { background: linear-gradient(#b87a14, #6e4306); }
+        body.light-mode .card.k-bidak h4 { background: linear-gradient(#477fa3, #28536f); border-color: #397fa6; }
+        body.light-mode .slot-green .card h4, body.light-mode .card.k-spell h4 { background: linear-gradient(#2f8a5c, #14502f); border-color: #2a8f54; }
+        body.light-mode .slot-yellow .card h4, body.light-mode .card.k-domain h4 { background: linear-gradient(#b87a14, #6e4306); border-color: #c58a10; }
         body.light-mode .card p { background: #3b2412; color: #ffd76a; border-color: #b8860b; }
+        body.light-mode .card.k-bidak p { background: #17384f; color: #d5efff; border-color: #397fa6; }
+        body.light-mode .card.k-spell p { background: #153b2a; color: #c9f5d9; border-color: #2a8f54; }
+        body.light-mode .card.k-domain p { background: #523708; color: #ffe28a; border-color: #c58a10; }
         body.light-mode .card.selected { border-color: #e02f20; box-shadow: 0 0 18px rgba(224,47,32,.8), 0 0 0 2px rgba(224,47,32,.5); }
         body.light-mode .card.used { opacity: .7; filter: grayscale(45%) sepia(20%); }
         body.light-mode .card[onclick]:hover { box-shadow: inset 0 0 0 1px #fff, 0 8px 14px rgba(90,55,10,.45), 0 0 12px rgba(240,160,0,.8); }
@@ -624,6 +639,8 @@
                 background: linear-gradient(160deg, #34271d, #17120e 70%);
             }
             body.light-mode { background: linear-gradient(160deg, #fcf1d6, #efd9a6 70%); }
+            #landing-page { min-height: auto; justify-content: flex-start; padding-top: 64px; }
+            .fan::before { display: none; }
             #main-game { padding-top: 62px; }
             .game-wrapper { gap: 8px; }
             .center-panel { width: 100%; }
@@ -651,6 +668,26 @@
                 gap: 3px;
             }
             .slot { font-size: .72em; }
+            .card h4 {
+                display: -webkit-box;
+                min-height: 0;
+                max-height: 2.2em;
+                padding: 2px 1px;
+                overflow: hidden;
+                font-size: clamp(7px, 2.1vw, 9px);
+                line-height: 1.1;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+            }
+            .card::before { display: none; }
+            .card p {
+                max-width: 100%;
+                margin: 3px auto 0;
+                padding: 2px 3px;
+                font-size: clamp(7px, 1.9vw, 8px);
+                overflow-wrap: anywhere;
+            }
+            .card small { padding: 2px 0; font-size: clamp(7px, 1.8vw, 8px); }
             .slot-white, .slot-green, .slot-yellow { padding: 1px; }
             .slot-white, .slot-green, .slot-yellow, .slot-brown, .slot-black, .slot-red { box-shadow: inset 0 1px 3px rgba(0,0,0,.35); }
             .nameplate {
@@ -760,7 +797,7 @@
     <div id="landing-page" class="landing-container">
         <div class="fan" aria-hidden="true">
             <div class="card k-spell" data-kode="S06"><h4>Addition Property</h4><p><b>SPELL</b></p><small>Spell</small></div>
-            <div class="card" data-kode="B06"><h4>Monos - Pythagoras of Trigonometry</h4><p><b>ATK: 90</b></p><small>Bidak</small></div>
+            <div class="card k-bidak" data-kode="B06"><h4>Monos - Pythagoras of Trigonometry</h4><p><b>ATK: 90</b></p><small>Bidak</small></div>
             <div class="card k-domain" data-kode="D01"><h4>Round of Euclid - Father of Geometry</h4><p><b>DOMAIN</b></p><small>Domain</small></div>
         </div>
         <h1 class="game-title">MATHRA-CAGES</h1>
@@ -795,7 +832,7 @@
         </div>
 
         <ul class="legend">
-            <li><i style="background:#d8c69d"></i>Bidak menyerang</li>
+            <li><i style="background:#a9c5df"></i>Bidak menyerang</li>
             <li><i style="background:#2f7048"></i>Spell aktif satu giliran</li>
             <li><i style="background:#dcae4c"></i>Domain mengubah aturan</li>
         </ul>
@@ -2126,8 +2163,9 @@
                         ? `ATK: ${card.atk}<br><span style="font-size:0.75em; font-weight:600; opacity:0.8;">Dasar: ${card.baseAtk}</span>` 
                         : (card.tipe === "Spell" ? "SPELL" : "DOMAIN");
 
+                    let cardTypeClass = card.tipe === "Bidak" ? "k-bidak" : card.tipe === "Spell" ? "k-spell" : "k-domain";
                     let cardHtml = `
-                            <div class="card ${isSelected} ${isUsed} ${card === botAttackingCard ? 'bot-attacking' : ''} ${card === botTargetCard ? 'bot-target' : ''}" data-kode="${card.kode}" onclick="pilihKartu(${playerNum}, ${idx})">
+                            <div class="card ${cardTypeClass} ${isSelected} ${isUsed} ${card === botAttackingCard ? 'bot-attacking' : ''} ${card === botTargetCard ? 'bot-target' : ''}" data-kode="${card.kode}" onclick="pilihKartu(${playerNum}, ${idx})">
                             <h4>${card.nama}</h4><p><b>${atkText}</b></p><small>${card.tipe}</small>
                         </div>
                     `;
