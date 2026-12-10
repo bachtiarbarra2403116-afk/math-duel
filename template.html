@@ -32,13 +32,30 @@
         .ic { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; margin-right: 6px; }
 
         /* ---------- HALAMAN PEMBUKA ---------- */
-        .landing-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 88vh; text-align: center; }
+        .landing-container {
+            display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+            grid-template-areas: "hero setup" "info setup"; gap: 16px;
+            width: min(1120px, 100%); min-height: 88vh; margin: 0 auto; padding: 24px 0;
+            align-content: center; text-align: left;
+        }
+        .landing-hero {
+            grid-area: hero; position: relative; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; min-height: 420px; padding: 28px 24px;
+            overflow: hidden;
+        }
+        .landing-hero::before {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at 50% 42%, rgba(212,175,55,.16), transparent 68%);
+        }
         .fan { display: flex; justify-content: center; margin-bottom: 30px; --u: 1.2px; }
         .fan .card { width: calc(96 * var(--u)); height: calc(134 * var(--u)); margin: 0 -14px; transform-origin: 50% 120%; animation: deal .9s cubic-bezier(.2,.9,.3,1.2) both; }
         .fan .card:nth-child(1) { transform: rotate(-11deg) translateY(10px); animation-delay: .1s; }
         .fan .card:nth-child(2) { transform: translateY(-8px); z-index: 2; animation-delay: .25s; }
         .fan .card:nth-child(3) { transform: rotate(11deg) translateY(10px); animation-delay: .4s; }
         @keyframes deal { from { opacity: 0; translate: 0 -60px; rotate: 0deg; } to { opacity: 1; translate: 0 0; } }
+        .landing-hero .fan { position: relative; z-index: 1; margin: 0 0 18px; }
+        .landing-brand { position: relative; z-index: 1; text-align: center; }
+        .landing-kicker { margin: 0 0 8px; color: #b7a37a; font-size: .75em; font-weight: 800; letter-spacing: .22em; }
         .game-title {
             font-family: var(--f-title); font-weight: 800; font-size: clamp(2em, 7vw, 3.5em); letter-spacing: .08em; margin: 0;
             background: linear-gradient(#fff1bd, #d4af37 55%, #8b6508); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -46,6 +63,35 @@
         }
         .game-subtitle { font-family: var(--f-title); font-weight: 600; font-size: clamp(0.9em, 3vw, 1.2em); color: #c9a24a; margin: 4px 0 0; letter-spacing: .12em; transition: 0.4s; }
         .game-desc { color: #dcd0bc; max-width: 500px; line-height: 1.4; font-size: 1em; margin: 12px 0 18px; transition: 0.4s; }
+        .landing-meta .legend { justify-content: flex-start; margin: 0; }
+        .landing-actions, .online-room-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+        .landing-actions button { flex: 0 0 auto; box-shadow: none; font-weight: normal; font-size: .85em; }
+        .online-room-actions { justify-content: stretch; }
+        .landing-setup #online-status { min-height: 1.4em; margin: 0; color: #f0d58a; }
+        .landing-setup {
+            grid-area: setup; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+            min-width: 0; padding: 24px; text-align: left;
+        }
+        .landing-panel-heading { display: flex; align-items: center; gap: 12px; }
+        .landing-panel-number {
+            display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center;
+            border: 1px solid rgba(212,175,55,.5); border-radius: 50%; color: #ffd76a;
+            background: rgba(212,175,55,.1); font-family: var(--f-title); font-weight: 800;
+        }
+        .landing-panel-heading h2 { margin: 0; color: #f0d58a; font: 800 1.1em var(--f-title); }
+        .landing-panel-heading p { margin: 4px 0 0; color: #bdb09b; font-size: .9em; }
+        .landing-setup .name-inputs { flex-direction: column; align-items: stretch; gap: 10px; max-width: none; margin: 0; }
+        .landing-setup .name-inputs input { flex: 0 0 auto; width: 100%; }
+        .landing-setup .name-inputs label, .landing-setup label { color: #f0d58a; }
+        .landing-setup #deck-summary { margin: -8px 0 0 !important; color: #f0d58a; }
+        .landing-setup #solo-options { display: flex; flex-direction: column; gap: 10px; }
+        .landing-setup #solo-options .start-btn, .landing-setup #start-online-btn { width: 100%; }
+        .landing-setup #online-options > input { width: 100%; }
+        .landing-setup #online-options .start-btn { flex: 1 1 150px; }
+        .landing-meta {
+            grid-area: info; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+            gap: 16px; padding: 16px 20px;
+        }
         
         .name-inputs { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 450px; }
         .name-inputs input { flex: 1; min-width: 140px; padding: 10px; border-radius: 8px; border: 2px solid var(--gold-border); background: rgba(20, 15, 10, 0.8); color: #ffd76a; font-family: var(--f-title); font-size: 1em; text-align: center; outline: none; box-shadow: inset 0 2px 5px rgba(0,0,0,0.5); transition: 0.3s; }
@@ -241,16 +287,42 @@
         .deck-builder-summary p { margin: 0 0 8px; }
         #deck-builder-count { flex: 0 0 auto; color: #ffd76a; font-weight: 800; }
         #deck-builder-status { min-height: 1.4em; margin: 0 0 8px; color: #f0d58a; }
+        .deck-builder-filter-panel { flex: 0 0 auto; margin-bottom: 8px; }
+        .deck-builder-filter-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+        .deck-builder-filter-heading strong { color: #f0d58a; }
+        .deck-builder-filter-heading span, #deck-builder-filter-status { color: #bdb09b; font-size: .82em; }
+        .deck-builder-filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+        .deck-filter-btn { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; padding: 7px 12px; color: #e8dcc4; background: rgba(20,15,10,.72); }
+        .deck-filter-btn[aria-pressed="true"] { color: #fff1c8; border-color: #ffd76a; box-shadow: inset 0 0 0 1px rgba(255,215,106,.35), 0 0 10px rgba(255,215,106,.16); }
+        .deck-filter-btn[data-card-filter="Bidak"][aria-pressed="true"] { border-color: #77a9d0; background: linear-gradient(145deg, #234b67, #142b3c); }
+        .deck-filter-btn[data-card-filter="Spell"][aria-pressed="true"] { border-color: #86b896; background: linear-gradient(145deg, #24543b, #142d20); }
+        .deck-filter-btn[data-card-filter="Domain"][aria-pressed="true"] { border-color: #f2ca4c; background: linear-gradient(145deg, #72551e, #3e2d10); }
+        .deck-filter-count { color: #cfc3aa; font-size: .78em; opacity: .85; }
+        #deck-builder-filter-status { margin: 6px 0 0; }
         .deck-builder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; min-height: 0; flex: 1; overflow-y: auto; padding: 4px; }
-        .deck-choice { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px; text-align: left; border: 2px solid #8a6b32; background: linear-gradient(145deg, #30251b, #1a140f); }
+        .deck-builder-empty { grid-column: 1 / -1; margin: auto; padding: 16px; color: #bdb09b; text-align: center; }
+        #deck-builder-modal .btn-random { flex: 1 1 auto; background: linear-gradient(#72551e, #3e2d10); border-color: #f2ca4c; color: #fff1c4; }
+        .deck-choice { display: grid; grid-template-columns: 44px minmax(0, 1fr) 34px; align-items: center; gap: 8px; min-width: 0; min-height: 104px; padding: 8px; border: 2px solid #8a6b32; border-radius: 8px; background: linear-gradient(145deg, #30251b, #1a140f); cursor: pointer; }
         .deck-choice.k-bidak { color: #e4f3ff; border-color: #77a9d0; background: linear-gradient(145deg, #234b67, #142b3c); }
         .deck-choice.k-spell { color: #e2f5e9; border-color: #86b896; background: linear-gradient(145deg, #24543b, #142d20); }
         .deck-choice.k-domain { color: #fff1c4; border-color: #f2ca4c; background: linear-gradient(145deg, #72551e, #3e2d10); }
-        .deck-choice[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #ffd76a, 0 0 12px rgba(255,215,106,.35); }
-        .deck-choice:disabled { opacity: .48; cursor: not-allowed; filter: none; transform: none; }
-        .deck-choice-name { font-weight: 800; line-height: 1.2; }
-        .deck-choice-type { font-size: .82em; opacity: .85; }
-        .deck-choice-effect { font-size: .88em; line-height: 1.25; color: #dcd0bc; }
+        .deck-choice[data-selected="true"] { box-shadow: inset 0 0 0 2px #ffd76a, 0 0 12px rgba(255,215,106,.35); }
+        .deck-choice-detail { display: grid; grid-column: 1 / 3; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-width: 0; height: 100%; padding: 0; color: inherit; background: transparent; border: 0; border-radius: 0; box-shadow: none; font: inherit; text-align: left; }
+        .deck-choice-detail:hover { filter: none; transform: none; }
+        .deck-choice-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .deck-choice-art.card { width: 44px; height: 60px; --u: .48px; flex: 0 0 auto; border-radius: 5px; }
+        #deck-builder-modal .deck-choice-art.card::before { display: block; }
+        .deck-choice-name { display: -webkit-box; overflow: hidden; font-size: .92em; font-weight: 800; line-height: 1.05; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .deck-choice-type { overflow: hidden; font-size: .75em; line-height: 1.1; opacity: .85; text-overflow: ellipsis; white-space: nowrap; }
+        .deck-choice-effect { display: -webkit-box; overflow: hidden; color: #dcd0bc; font-size: .78em; line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .deck-choice-toggle { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; color: #fff1c8; background: linear-gradient(#37613a, #1f3a22); border-color: #6fbf73; font-size: 1.3em; font-weight: 800; line-height: 1; }
+        .deck-choice-toggle[aria-pressed="true"] { background: linear-gradient(#8a2e2e, #421515); border-color: #e06a5f; }
+        .deck-choice-toggle:disabled { opacity: .48; cursor: not-allowed; filter: none; transform: none; }
+        #deck-card-detail-modal { z-index: 10001; }
+        #deck-card-detail-modal .modal-content { width: min(92%, 560px); text-align: left; }
+        #deck-card-detail-type { margin: 0 0 16px; color: #c9b991; font-size: .9em; }
+        .deck-card-detail-label { margin: 0 0 6px; color: #f0d58a; font-weight: 800; }
+        #deck-card-detail-effect { overflow-y: auto; margin: 0 0 20px; color: #f4ecd8; line-height: 1.5; white-space: pre-line; }
         #hand-modal { align-items: flex-end; padding: 12px; background: transparent; backdrop-filter: none; pointer-events: none; }
         #hand-modal.show { pointer-events: none; }
         #hand-modal .modal-content { width: min(94%, 860px); height: 220px; max-height: 220px; margin-bottom: 8px; padding: 10px;
@@ -280,6 +352,14 @@
             body { padding: 8px 8px 70px; justify-content: flex-start; }
             .header { display: none; }
             .fan { --u: 1px; margin-bottom: 20px; }
+            .landing-container { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "setup" "info"; gap: 12px; min-height: auto; padding: 64px 0 24px; align-content: start; }
+            .landing-hero { min-height: 0; padding: 18px 12px; }
+            .landing-hero .fan { margin-bottom: 12px; }
+            .landing-meta { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; }
+            .landing-meta .legend { justify-content: flex-start; }
+            .landing-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+            .landing-actions button { flex: 1 1 180px; }
+            .landing-setup { gap: 12px; padding: 18px 14px; }
             .mat { min-width: 600px; padding: 8px; }
             .playmat-grid { gap: 4px; }
             .controls { position: fixed; bottom: 0; left: 0; width: 100%; margin: 0; padding: 6px; z-index: 1000; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: 0; background: rgba(20,15,10,.98) !important; border: none; border-top: 2px solid var(--gold-border); box-shadow: 0 -4px 12px rgba(0,0,0,.8) !important; scrollbar-width: none; }
@@ -292,13 +372,17 @@
             #hand-modal .modal-content { width: 100%; height: 178px; max-height: 178px; margin-bottom: 0; padding: 8px; }
             #hand-modal .hand-card-list, #hand-modal .hand-card-detail { height: 94px; flex-basis: 94px; }
             #hand-modal .hand-card-list { grid-auto-columns: minmax(120px, 1fr); gap: 8px; }
-            #deck-builder-modal .modal-content { width: 100%; height: 94vh; max-height: 94vh; padding: 12px; }
-            .deck-builder-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
+            #deck-builder-modal { align-items: flex-start; padding: 64px 8px 8px; }
+            #deck-builder-modal .modal-content { width: 100%; height: calc(100vh - 76px); max-height: calc(100vh - 76px); padding: 12px; }
+            .deck-builder-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px; }
             .deck-choice { padding: 8px; }
         }
         @media screen and (max-height: 600px) and (orientation: landscape) {
             :root { --u: 0.55px; }
             .status-bar { margin-bottom: 4px; padding: 4px; }
+        }
+        @media screen and (max-width: 480px) {
+            #deck-builder-modal .deck-builder-grid { grid-template-columns: minmax(0, 1fr); }
         }
 
         /* =========================================
@@ -404,7 +488,7 @@
                 background-attachment: scroll;
                 background: linear-gradient(160deg, #34271d, #17120e 70%);
             }
-            #landing-page { min-height: auto; justify-content: flex-start; padding-top: 64px; }
+            #landing-page { min-height: auto; justify-content: initial; padding-top: 64px; }
             .fan::before { display: none; }
             #main-game { padding-top: 62px; }
             .game-wrapper { gap: 8px; }
@@ -556,66 +640,116 @@
         <div class="modal-content deck-builder-content">
             <h3 id="deck-builder-title">Susun Deck</h3>
             <div class="deck-builder-summary">
-                <p>Pilih tepat 25 kartu. Setiap kartu hanya dapat dipilih satu kali.</p>
+                <p>Pilih tepat 25 kartu tanpa duplikat. Tekan area kartu untuk melihat efek lengkap; gunakan +/− untuk memilih.</p>
                 <strong id="deck-builder-count">0 / 25</strong>
             </div>
             <p id="deck-builder-status" role="status">Pilih kartu untuk membentuk deck.</p>
+            <div class="deck-builder-filter-panel">
+                <div class="deck-builder-filter-heading">
+                    <strong>Filter jenis kartu</strong>
+                    <span>Pilih beberapa jenis; filter tidak membatalkan pilihan.</span>
+                </div>
+                <div class="deck-builder-filter-buttons" id="deck-builder-filters" role="group" aria-label="Filter jenis kartu">
+                    <button class="deck-filter-btn" type="button" data-card-filter="all" aria-pressed="true" onclick="ubahFilterPenyusunanDeck('all')">
+                        Semua <span class="deck-filter-count" data-filter-count="all">0</span>
+                    </button>
+                    <button class="deck-filter-btn" type="button" data-card-filter="Bidak" aria-pressed="false" onclick="ubahFilterPenyusunanDeck('Bidak')">
+                        Bidak <span class="deck-filter-count" data-filter-count="Bidak">0</span>
+                    </button>
+                    <button class="deck-filter-btn" type="button" data-card-filter="Spell" aria-pressed="false" onclick="ubahFilterPenyusunanDeck('Spell')">
+                        Spell <span class="deck-filter-count" data-filter-count="Spell">0</span>
+                    </button>
+                    <button class="deck-filter-btn" type="button" data-card-filter="Domain" aria-pressed="false" onclick="ubahFilterPenyusunanDeck('Domain')">
+                        Domain <span class="deck-filter-count" data-filter-count="Domain">0</span>
+                    </button>
+                </div>
+                <p id="deck-builder-filter-status"></p>
+            </div>
             <div id="deck-builder-cards" class="deck-builder-grid"></div>
             <div class="modal-buttons" style="margin-top: 10px;">
+                <button class="btn-random" type="button" title="Ganti pilihan saat ini dengan 25 kartu acak" onclick="acakPenyusunDeck()">Acak 25 Kartu</button>
                 <button class="btn-cancel" onclick="tutupPenyusunDeck()">Batal</button>
                 <button class="btn-ok" onclick="simpanPenyusunDeck()">Simpan Deck</button>
             </div>
         </div>
     </div>
 
-    <div id="landing-page" class="landing-container">
-        <div class="fan" aria-hidden="true">
-            <div class="card k-spell" data-kode="S06"><h4>Addition Property</h4><p><b>SPELL</b></p><small>Spell</small></div>
-            <div class="card k-bidak" data-kode="B06"><h4>Monos - Pythagoras of Trigonometry</h4><p><b>ATK: 90</b></p><small>Bidak</small></div>
-            <div class="card k-domain" data-kode="D01"><h4>Round of Euclid - Father of Geometry</h4><p><b>DOMAIN</b></p><small>Domain</small></div>
-        </div>
-        <h1 class="game-title">MATHRA-CAGES</h1>
-        <h2 class="game-subtitle">Geometri Fase E & F</h2>
-        <p class="game-desc">Duel kartu berbasis soal Geometri. Tarik kartu, mainkan strategi, dan jatuhkan nyawa lawan ke nol.</p>
-        
-        <div class="name-inputs" style="flex-direction:column; align-items:center;">
-            <label for="game-mode" style="color:#f0d58a;">Mode permainan</label>
-            <select id="game-mode" onchange="ubahModePermainan()" style="padding:10px; border-radius:8px; border:2px solid var(--gold-border); background:#20170f; color:#ffd76a; font:inherit; width:min(100%,320px);">
-                <option value="solo">Solo vs Bot</option>
-                <option value="online">Vs Player Online</option>
-            </select>
-            <input type="text" id="input-p1" placeholder="Nama kamu" maxlength="24">
-            <button id="build-deck-btn" class="start-btn" onclick="bukaPenyusunDeck()">Susun Deck</button>
-            <p id="deck-summary" role="status" style="margin:-6px 0 4px; color:#f0d58a;">Pilih tepat 25 kartu untuk deck kamu.</p>
-            <div id="solo-options">
-                <label for="bot-difficulty" style="color:#f0d58a;">Level bot</label>
-                <select id="bot-difficulty" style="padding:8px; border-radius:8px; border:1px solid var(--gold-border); background:#20170f; color:#ffd76a; font:inherit;">
-                    <option value="easy">Mudah</option>
-                    <option value="normal" selected>Normal</option>
-                    <option value="hard">Susah</option>
-                </select>
-                <button class="start-btn" onclick="mulaiPermainan()">Mulai Solo</button>
-            </div>
-            <div id="online-options" style="display:none; width:100%;">
-                <input type="text" id="room-code-input" placeholder="Kode room (6 karakter)" maxlength="6" autocomplete="off" style="text-transform:uppercase;">
-                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-                    <button class="start-btn" onclick="buatRoomOnline()">Buat Room</button>
-                    <button class="start-btn" onclick="gabungRoomOnline()">Gabung Room</button>
-                </div>
-                <p id="online-status" role="status" style="color:#f0d58a; min-height:1.4em;"></p>
-                <button id="start-online-btn" class="start-btn" onclick="mulaiPertandinganOnline()" style="display:none;">Mulai Pertandingan</button>
+    <div id="deck-card-detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="deck-card-detail-title" aria-describedby="deck-card-detail-effect">
+        <div class="modal-content">
+            <h3 id="deck-card-detail-title"></h3>
+            <p id="deck-card-detail-type"></p>
+            <p class="deck-card-detail-label">Efek kartu</p>
+            <p id="deck-card-detail-effect"></p>
+            <div class="modal-buttons">
+                <button id="deck-card-detail-close" class="btn-ok" type="button">Kembali ke deck</button>
             </div>
         </div>
+    </div>
 
-        <ul class="legend">
-            <li><i style="background:#a9c5df"></i>Bidak menyerang</li>
-            <li><i style="background:#2f7048"></i>Spell aktif satu giliran</li>
-            <li><i style="background:#dcae4c"></i>Domain mengubah aturan</li>
-        </ul>
-        <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; justify-content: center;">
-            <button onclick="bukaTentang()" style="background: rgba(20,15,10,0.8); flex: 0 0 auto; box-shadow: none; font-weight: normal; font-size: 0.85em;">ℹ️ Tentang Permainan</button>
-            <button onclick="bukaKontak()" style="background: rgba(20,15,10,0.8); flex: 0 0 auto; box-shadow: none; font-weight: normal; font-size: 0.85em;">⚙️ Pengaturan & Kontak</button>
+    <div id="landing-page" class="landing-container">
+        <section class="landing-hero glass-panel" aria-label="Mathra-Cages">
+            <div class="fan" aria-hidden="true">
+                <div class="card k-spell" data-kode="S06"><h4>Addition Property</h4><p><b>SPELL</b></p><small>Spell</small></div>
+                <div class="card k-bidak" data-kode="B06"><h4>Monos - Pythagoras of Trigonometry</h4><p><b>ATK: 90</b></p><small>Bidak</small></div>
+                <div class="card k-domain" data-kode="D01"><h4>Round of Euclid - Father of Geometry</h4><p><b>DOMAIN</b></p><small>Domain</small></div>
+            </div>
+            <div class="landing-brand">
+                <p class="landing-kicker">STRATEGY · GEOMETRY · DUEL</p>
+                <h1 class="game-title">MATHRA-CAGES</h1>
+                <h2 class="game-subtitle">Geometri Fase E & F</h2>
+                <p class="game-desc">Duel kartu berbasis soal Geometri. Tarik kartu, atur strategi, dan jatuhkan nyawa lawan ke nol.</p>
+            </div>
+        </section>
+
+        <section class="landing-setup glass-panel" aria-labelledby="landing-setup-title">
+            <div class="landing-panel-heading">
+                <span class="landing-panel-number" aria-hidden="true">01</span>
+                <div>
+                    <h2 id="landing-setup-title">Siapkan Pertandingan</h2>
+                    <p>Pilih mode dan susun deck berisi 25 kartu.</p>
+                </div>
+            </div>
+            <div class="name-inputs">
+                <label for="game-mode">Mode permainan</label>
+                <select id="game-mode" onchange="ubahModePermainan()" style="padding:10px; border-radius:8px; border:2px solid var(--gold-border); background:#20170f; color:#ffd76a; font:inherit; width:min(100%,320px);">
+                    <option value="solo">Solo vs Bot</option>
+                    <option value="online">Vs Player Online</option>
+                </select>
+                <input type="text" id="input-p1" placeholder="Nama kamu" maxlength="24">
+                <button id="build-deck-btn" class="start-btn" onclick="bukaPenyusunDeck()">Susun Deck</button>
+                <p id="deck-summary" role="status">Pilih tepat 25 kartu untuk deck kamu.</p>
+                <div id="solo-options">
+                    <label for="bot-difficulty">Level bot</label>
+                    <select id="bot-difficulty" style="padding:8px; border-radius:8px; border:1px solid var(--gold-border); background:#20170f; color:#ffd76a; font:inherit;">
+                        <option value="easy">Mudah</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="hard">Susah</option>
+                    </select>
+                    <button class="start-btn" onclick="mulaiPermainan()">Mulai Solo</button>
+                </div>
+                <div id="online-options" style="display:none; width:100%;">
+                    <input type="text" id="room-code-input" placeholder="Kode room (6 karakter)" maxlength="6" autocomplete="off" style="text-transform:uppercase;">
+                    <div class="online-room-actions">
+                        <button class="start-btn" onclick="buatRoomOnline()">Buat Room</button>
+                        <button class="start-btn" onclick="gabungRoomOnline()">Gabung Room</button>
+                    </div>
+                    <p id="online-status" role="status"></p>
+                    <button id="start-online-btn" class="start-btn" onclick="mulaiPertandinganOnline()" style="display:none;">Mulai Pertandingan</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-meta glass-panel" aria-label="Jenis kartu dan informasi">
+            <ul class="legend">
+                <li><i style="background:#a9c5df"></i>Bidak menyerang</li>
+                <li><i style="background:#2f7048"></i>Spell aktif satu giliran</li>
+                <li><i style="background:#dcae4c"></i>Domain mengubah aturan</li>
+            </ul>
+        <div class="landing-actions">
+            <button onclick="bukaTentang()" style="background: rgba(20,15,10,0.8);">ℹ️ Tentang Permainan</button>
+            <button onclick="bukaKontak()" style="background: rgba(20,15,10,0.8);">⚙️ Pengaturan & Kontak</button>
         </div>
+        </section>
     </div>
 
     <div id="main-game" style="display: none;">
@@ -783,8 +917,11 @@
 
         let masterDeckList = __DECK_JSON__;
         const MAX_DECK_SIZE = 25;
+        const JENIS_KARTU_DECK = ["Bidak", "Spell", "Domain"];
         let selectedDeckCodes = [];
         let deckBuilderCodes = [];
+        let deckBuilderTypeFilters = null;
+        let deckCardDetailTrigger = null;
         let deckLocked = false;
 
         function semuaKodeKartu() {
@@ -815,11 +952,62 @@
             if (button) button.disabled = deckLocked;
         }
 
+        function ubahFilterPenyusunanDeck(jenis) {
+            if (jenis === "all") {
+                deckBuilderTypeFilters = null;
+            } else if (JENIS_KARTU_DECK.includes(jenis)) {
+                if (deckBuilderTypeFilters === null) {
+                    deckBuilderTypeFilters = new Set([jenis]);
+                } else if (deckBuilderTypeFilters.has(jenis)) {
+                    deckBuilderTypeFilters.delete(jenis);
+                } else {
+                    deckBuilderTypeFilters.add(jenis);
+                }
+            }
+            renderPenyusunDeck();
+        }
+
+        function bukaDetailKartuDeck(card, trigger) {
+            deckCardDetailTrigger = trigger;
+            document.getElementById('deck-card-detail-title').textContent = card.nama;
+            document.getElementById('deck-card-detail-type').textContent =
+                `${card.kode} · ${card.tipe}${card.tipe === "Bidak" ? ` · ATK ${card.atk}` : ""}`;
+            document.getElementById('deck-card-detail-effect').textContent = card.efekTeks || "Tidak ada efek khusus.";
+            const modal = document.getElementById('deck-card-detail-modal');
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            document.getElementById('deck-card-detail-close').focus();
+        }
+
+        function tutupDetailKartuDeck() {
+            const modal = document.getElementById('deck-card-detail-modal');
+            if (!modal.classList.contains('show')) return;
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+            if (deckCardDetailTrigger && deckCardDetailTrigger.isConnected) deckCardDetailTrigger.focus();
+            deckCardDetailTrigger = null;
+        }
+
+        const deckCardDetailModal = document.getElementById('deck-card-detail-modal');
+        document.getElementById('deck-card-detail-close').addEventListener('click', tutupDetailKartuDeck);
+        deckCardDetailModal.addEventListener('click', event => {
+            if (event.target === deckCardDetailModal) tutupDetailKartuDeck();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && deckCardDetailModal.classList.contains('show')) tutupDetailKartuDeck();
+        });
+
         function renderPenyusunDeck() {
             const grid = document.getElementById('deck-builder-cards');
             const count = document.getElementById('deck-builder-count');
             const status = document.getElementById('deck-builder-status');
+            const filterStatus = document.getElementById('deck-builder-filter-status');
+            const filterButtons = document.querySelectorAll('#deck-builder-filters [data-card-filter]');
             const terpilih = new Set(deckBuilderCodes);
+            const semuaJenisAktif = deckBuilderTypeFilters === null || deckBuilderTypeFilters.size === JENIS_KARTU_DECK.length;
+            const kartuTerlihat = masterDeckList.filter(card =>
+                deckBuilderTypeFilters === null || deckBuilderTypeFilters.has(card.tipe)
+            );
             grid.replaceChildren();
             count.textContent = `${deckBuilderCodes.length} / ${MAX_DECK_SIZE}`;
             if (deckBuilderCodes.length === MAX_DECK_SIZE) {
@@ -828,15 +1016,48 @@
                 status.textContent = `Pilih ${MAX_DECK_SIZE - deckBuilderCodes.length} kartu lagi agar deck berisi ${MAX_DECK_SIZE} kartu.`;
             }
 
-            masterDeckList.forEach(card => {
-                const button = document.createElement('button');
+            filterButtons.forEach(button => {
+                const jenis = button.dataset.cardFilter;
+                const isSemua = jenis === "all";
+                const jumlahJenis = isSemua
+                    ? masterDeckList.length
+                    : masterDeckList.filter(card => card.tipe === jenis).length;
+                button.setAttribute("aria-pressed", String(isSemua
+                    ? semuaJenisAktif
+                    : deckBuilderTypeFilters !== null && deckBuilderTypeFilters.has(jenis)));
+                button.setAttribute("aria-label", `${isSemua ? "Semua jenis" : jenis}: ${jumlahJenis} kartu tersedia`);
+                button.querySelector("[data-filter-count]").textContent = jumlahJenis;
+            });
+
+            const kartuTerpilihTerlihat = kartuTerlihat.filter(card => terpilih.has(card.kode)).length;
+            if (kartuTerlihat.length === 0) {
+                filterStatus.textContent = "Tidak ada jenis kartu ditampilkan. Aktifkan kategori atau pilih Semua.";
+                const emptyState = document.createElement('p');
+                emptyState.className = "deck-builder-empty";
+                emptyState.textContent = "Pilih Bidak, Spell, atau Domain untuk melihat kartu.";
+                grid.appendChild(emptyState);
+                return;
+            }
+            filterStatus.textContent = `Menampilkan ${kartuTerlihat.length} kartu; ${kartuTerpilihTerlihat} yang terlihat sudah dipilih.`;
+
+            kartuTerlihat.forEach(card => {
                 const tipe = card.tipe.toLowerCase();
                 const isSelected = terpilih.has(card.kode);
-                button.type = 'button';
-                button.className = `deck-choice k-${tipe}`;
-                button.setAttribute('aria-pressed', String(isSelected));
-                button.disabled = !isSelected && deckBuilderCodes.length >= MAX_DECK_SIZE;
+                const item = document.createElement('article');
+                item.className = `deck-choice k-${tipe}`;
+                item.dataset.kode = card.kode;
+                item.dataset.selected = String(isSelected);
 
+                const detail = document.createElement('button');
+                detail.type = 'button';
+                detail.className = 'deck-choice-detail';
+                detail.setAttribute('aria-label', `Lihat efek lengkap ${card.nama}`);
+                const art = document.createElement('span');
+                art.className = `deck-choice-art card k-${tipe}`;
+                art.dataset.kode = card.kode;
+                art.setAttribute('aria-hidden', 'true');
+                const info = document.createElement('div');
+                info.className = 'deck-choice-info';
                 const name = document.createElement('span');
                 name.className = 'deck-choice-name';
                 name.textContent = card.nama;
@@ -846,10 +1067,23 @@
                 const effect = document.createElement('span');
                 effect.className = 'deck-choice-effect';
                 effect.textContent = card.efekTeks || "Tidak ada efek khusus.";
-                const selection = document.createElement('span');
-                selection.textContent = isSelected ? "Dipilih ✓" : "Tambah ke deck";
-                button.append(name, type, effect, selection);
-                button.addEventListener('click', () => {
+                effect.title = effect.textContent;
+                info.append(name, type, effect);
+                detail.append(art, info);
+
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'deck-choice-toggle';
+                toggle.setAttribute('aria-pressed', String(isSelected));
+                toggle.disabled = !isSelected && deckBuilderCodes.length >= MAX_DECK_SIZE;
+                toggle.setAttribute('aria-label', isSelected
+                    ? `Hapus ${card.nama} dari deck`
+                    : toggle.disabled
+                        ? `Deck penuh. ${card.nama} tidak bisa ditambahkan`
+                        : `Tambah ${card.nama} ke deck`);
+                toggle.title = toggle.getAttribute('aria-label');
+                toggle.textContent = isSelected ? "−" : "+";
+                toggle.addEventListener('click', () => {
                     if (isSelected) {
                         deckBuilderCodes = deckBuilderCodes.filter(kode => kode !== card.kode);
                     } else if (deckBuilderCodes.length < MAX_DECK_SIZE) {
@@ -857,8 +1091,22 @@
                     }
                     renderPenyusunDeck();
                 });
-                grid.appendChild(button);
+                item.addEventListener('click', event => {
+                    const target = event.target instanceof Element ? event.target : null;
+                    if (target && target.closest('.deck-choice-toggle')) return;
+                    bukaDetailKartuDeck(card, detail);
+                });
+                item.append(detail, toggle);
+                grid.appendChild(item);
             });
+        }
+
+        function acakPenyusunDeck() {
+            deckBuilderCodes = kocokDeck(semuaKodeKartu()).slice(0, MAX_DECK_SIZE);
+            deckBuilderTypeFilters = null;
+            renderPenyusunDeck();
+            document.getElementById('deck-builder-status').textContent =
+                `Deck acak siap dengan ${deckBuilderCodes.length} kartu unik. Periksa pilihan lalu simpan.`;
         }
 
         function bukaPenyusunDeck() {
@@ -2228,7 +2476,7 @@
 
                     // 5. ARAHKAN KE HALAMAN AWAL: Sembunyikan arena, munculkan Landing Page
                     document.getElementById('main-game').style.display = 'none';
-                    document.getElementById('landing-page').style.display = 'flex'; // menggunakan flex agar tata letaknya tidak rusak
+                    document.getElementById('landing-page').style.display = 'grid';
                 }
             }
         };
@@ -2398,7 +2646,7 @@
             const _ck = cekKemenangan;
             cekKemenangan = async function () {
                 await _ck();
-                if (!state.isGameOver && document.getElementById('landing-page').style.display === 'flex') { prev.init = false; SND.mood('lobby'); }
+                if (!state.isGameOver && document.getElementById('landing-page').style.display === 'grid') { prev.init = false; SND.mood('lobby'); }
             };
 
             // ---------- Partikel ember & konfeti ----------
