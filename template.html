@@ -1418,7 +1418,7 @@
                 const winner = state.deckLossPlayer
                     ? (state.deckLossPlayer === 1 ? state.p2.nama : state.p1.nama)
                     : (state.p1.hp <= 0 ? state.p2.nama : state.p1.nama);
-                UI.alert(`Pertandingan selesai. ${winner} menang!`, 'Hasil Akhir');
+                UI.alert(pesanKemenangan(winner), 'Hasil Akhir');
             }
         }
 
@@ -1653,7 +1653,7 @@
         function kirimStateOnline() {
             if (gameMode !== 'online' || !onlineGame.roomRef || !onlineGame.uid ||
                 onlineGame.status !== 'started' || onlineGame.applyingRemote ||
-                onlineGame.localActionInProgress || !onlineGame.latestState ||
+                (onlineGame.localActionInProgress && !state.isGameOver) || !onlineGame.latestState ||
                 !onlineGame.privateInitialized) return;
             const own = state[`p${onlineGame.playerNum}`];
             onlineGame.privateState = {
@@ -1665,11 +1665,11 @@
             const stateRef = onlineGame.roomRef.child('state');
             onlineGame.syncQueue = onlineGame.syncQueue
                 .then(() => {
-                    if (onlineGame.localActionInProgress) return;
+                    if (onlineGame.localActionInProgress && !state.isGameOver) return;
                     return privateRef.set(onlineGame.privateState);
                 })
                 .then(async () => {
-                    if (onlineGame.localActionInProgress) return;
+                    if (onlineGame.localActionInProgress && !state.isGameOver) return;
                     const publicState = bentukStatePublik();
                     if (stateOnlineSama(publicState, onlineGame.latestState)) return;
                     if (onlineGame.latestState?.turnUid !== onlineGame.uid) return;
@@ -2190,6 +2190,10 @@
             log(`Laporan skor berhasil diekspor sebagai ${fileName}.`);
         }
 
+        function pesanKemenangan(pemenang) {
+            return `PERTANDINGAN SELESAI:\n${pemenang} MENANG!`;
+        }
+
         async function cekKemenangan() {
             const pemainDeckHabis = state.deckLossPlayer === 1 || state.deckLossPlayer === 2;
             if (!state.isGameOver && (state.p1.hp <= 0 || state.p2.hp <= 0 || pemainDeckHabis)) {
@@ -2199,8 +2203,13 @@
                     : (state.p1.hp <= 0 ? state.p2.nama : state.p1.nama);
                 log(`================================`);
                 log(`PERTANDINGAN SELESAI. ${pemenang} MENANG!`);
-                
-                await UI.alert(`PERTANDINGAN SELESAI:\n${pemenang} MENANG!`, "Hasil Akhir");
+
+                if (gameMode === 'online') {
+                    updateUI();
+                    await onlineGame.syncQueue;
+                }
+
+                await UI.alert(pesanKemenangan(pemenang), "Hasil Akhir");
                 await tampilkanLaporanSkor();
                 
                 let mauUnduh = await UI.confirm("Apakah Anda ingin mengekspor laporan skor akademik ini ke dalam format CSV sekarang?", "Ekspor Laporan");
