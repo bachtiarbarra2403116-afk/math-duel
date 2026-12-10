@@ -284,128 +284,6 @@
         }
 
         /* =========================================
-           MODE TERANG (LIGHT MODE) - EYE CARE (SOFT WARM)
-           ========================================= */
-        body.light-mode {
-            --panel-bg: rgba(252, 248, 242, 0.93);
-            --text-main: #3e3227;
-            --gold-border: #b89862;
-            background: radial-gradient(ellipse at 50% 35%, transparent 40%, rgba(255,255,255,.7)),
-                        repeating-linear-gradient(92deg, rgba(160,130,90,.03) 0 2px, transparent 2px 9px),
-                        linear-gradient(#f4eee5, #e3dac9);
-            color: var(--text-main);
-        }
-        
-        body.light-mode .game-title {
-            background: linear-gradient(#8f6735, #5a3c1c 60%, #3e2610);
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,.15));
-        }
-        
-        body.light-mode .game-subtitle, body.light-mode .side-panel h3, 
-        body.light-mode .header h1, body.light-mode .modal-content h3 {
-            color: #634729; text-shadow: none; border-color: rgba(184,152,98,.4);
-        }
-        
-        body.light-mode .game-desc, body.light-mode .side-deck-content, 
-        body.light-mode .legend, body.light-mode .side-log-content {
-            color: #4a3c2f;
-        }
-        
-        body.light-mode .name-inputs input {
-            background: #ffffff; color: #4a3c2f; border-color: #d1c0a5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
-        }
-        body.light-mode .name-inputs input:focus {
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.03), 0 0 8px rgba(184,152,98,0.3); border-color: #b89862;
-        }
-        
-        body.light-mode .start-btn {
-            background: linear-gradient(#b89862, #8c6a3c); color: #ffffff; border-color: #634729; box-shadow: 0 4px 10px rgba(100,75,45,.2);
-        }
-        body.light-mode .start-btn:hover { box-shadow: 0 6px 14px rgba(100,75,45,.3); transform: translateY(-3px); }
-        
-        body.light-mode .glass-panel, body.light-mode .side-panel, body.light-mode .controls {
-            background: rgba(255, 255, 255, 0.95) !important; border-color: rgba(184,152,98,.3); box-shadow: 0 4px 12px rgba(60,50,40,.08) !important;
-        }
-        
-        body.light-mode .chip { background: #f4eee5; border-color: #d1c0a5; color: #4a3c2f; }
-        body.light-mode .chip b { color: #8c6a3c; }
-        
-        body.light-mode .board { border-color: #b89862; box-shadow: 0 8px 24px rgba(80,60,40,.1), inset 0 0 0 3px #fcf9f5; }
-        body.light-mode .mat {
-            background: repeating-linear-gradient(60deg, rgba(160,130,90,.04) 0 1px, transparent 1px 34px),
-                        repeating-linear-gradient(-60deg, rgba(160,130,90,.04) 0 1px, transparent 1px 34px),
-                        radial-gradient(ellipse at center, #fbf7f0, #eae1d1 85%);
-        }
-        
-        body.light-mode .nameplate { background: #ffffff; border-color: #b89862; color: #4a3c2f; }
-        body.light-mode .nameplate::before { background: #b89862; }
-        body.light-mode .active-turn .nameplate::before { box-shadow: 0 0 6px #c4a164; background: #c4a164; }
-        body.light-mode .active-turn .nameplate::after { color: #6a8c6a; }
-        
-        @keyframes auraPulseLight {
-            0%, 100% { box-shadow: 0 0 10px rgba(184,152,98,.2), inset 0 0 15px rgba(184,152,98,.1); border-color: rgba(184,152,98,.4); }
-            50% { box-shadow: 0 0 20px rgba(184,152,98,.6), inset 0 0 20px rgba(184,152,98,.2); border-color: rgba(184,152,98,.8); }
-        }
-        body.light-mode .active-turn { 
-            animation: auraPulseLight 2s infinite; 
-            background: rgba(184,152,98,.05); 
-            border-color: rgba(184,152,98,.6) !important; 
-        }
-        
-        body.light-mode .magic-divider { background: linear-gradient(90deg, transparent, #b89862, transparent); box-shadow: 0 0 6px rgba(184,152,98,.3); }
-        body.light-mode .magic-divider::after { background: #b89862; box-shadow: 0 0 8px #b89862; }
-        
-        body.light-mode .slot-white { background: rgba(255,255,255,.7); border-color: #d1c0a5; }
-        body.light-mode .slot-green { background: rgba(220,230,220,.7); border-color: #8fa88f; }
-        body.light-mode .slot-yellow { background: rgba(245,235,215,.7); border-color: #ccb68f; }
-        body.light-mode .slot-brown { background: rgba(225,210,195,.7); border-color: #b89862; }
-        body.light-mode .slot-black { background: rgba(215,215,215,.7); border-color: #9c9c9c; }
-        body.light-mode .slot-red { background: rgba(235,210,210,.7); border-color: #c48787; }
-        
-        body.light-mode .slot-white::before, body.light-mode .slot-green::before, body.light-mode .slot-yellow::before { color: rgba(100,80,60,.3); }
-        body.light-mode .slot-brown span, body.light-mode .slot-black span, body.light-mode .slot-red span { color: #5a4a3a; }
-        body.light-mode .slot-brown span { background: #fdfbf7; border-color: #c4a164; }
-        
-        body.light-mode .card {
-            --c1: #ffffff; --c2: #f2eee8; --a1: #d1c0a5; --a2: #8c7352; --tag: #4a3c2f;
-            border-color: #a88a5c; box-shadow: 0 4px 6px rgba(0,0,0,.08); color: #2d241c;
-        }
-        body.light-mode .slot-green .card, body.light-mode .card.k-spell { --c1: #f7faf7; --c2: #dbe4db; --a1: #8fa88f; --a2: #4f6b4f; border-color: #7b9c7b; }
-        body.light-mode .slot-yellow .card, body.light-mode .card.k-domain { --c1: #fcfbf5; --c2: #efe5d0; --a1: #c4ab7a; --a2: #877046; border-color: #b59d6a; }
-        body.light-mode .card h4 { background: linear-gradient(#e3d7c5, #d1c0a5); color: #3e3227; border-color: #b89862; }
-        body.light-mode .card p { background: #fdfbf7; color: #5a4329; border-color: #b89862; }
-        
-        body.light-mode .controls button { background: linear-gradient(#ffffff, #f2eee8) !important; border-color: #b89862; color: #4a3c2f !important; }
-        body.light-mode .controls button:hover { filter: brightness(0.95); }
-        body.light-mode button[onclick="faseSerang()"] { background: linear-gradient(#e6c5c5, #d19a9a) !important; color: #6b2424 !important;}
-        body.light-mode button[onclick="akhiriGiliran()"] { background: linear-gradient(#ebdaca, #c4a68b) !important; color: #5c3a21 !important; }
-        
-        body.light-mode .modal-content { background: linear-gradient(145deg, #ffffff, #f7f3ea); border-color: #b89862; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px rgba(184,152,98,.4), 0 10px 25px rgba(60,50,40,.2); color: #4a3c2f; }
-        body.light-mode .modal-input { background: #ffffff; color: #4a3c2f; border-color: #b89862; }
-        body.light-mode .logs { background: #fdfbf7 !important; border-color: #d1c0a5 !important; color: #3e3227 !important; text-shadow: none; }
-        
-        /* CSS Override cerdas */
-        body.light-mode [style*="color:#dcd0bc"], body.light-mode [style*="color: #dcd0bc"] { color: #4a3c2f !important; }
-        body.light-mode [style*="color:#d4af37"], body.light-mode [style*="color: #d4af37"] { color: #8f6735 !important; }
-        body.light-mode [style*="color:#e3dac9"], body.light-mode [style*="color: #e3dac9"] { color: #3e3227 !important; }
-        body.light-mode [style*="color:#4caf50"] { color: #4f874f !important; } 
-        body.light-mode [style*="background:#2b4a2d"] { background: #7b9c7b !important; color:#fff !important;}
-        body.light-mode [style*="color:gray"] { color: #6b5a4b !important; }
-        
-        /* Tombol Tema Melayang */
-        #theme-toggle {
-            position: fixed; top: 15px; right: 15px; z-index: 10000;
-            background: rgba(20,15,10,0.8); border: 2px solid var(--gold-border);
-            border-radius: 50%; width: 45px; height: 45px; cursor: pointer;
-            font-size: 1.3em; display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.6); transition: 0.3s;
-        }
-        body.light-mode #theme-toggle {
-            background: #ffffff; border-color: #b89862; box-shadow: 0 4px 10px rgba(100,75,45,.15);
-        }
-    
-        /* =========================================
            EKSTENSI UI v3: efek visual, HP bar, banner, dock audio
            ========================================= */
         #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
@@ -438,155 +316,18 @@
         #audio-dock .slash { display: none; } #audio-dock button[aria-pressed="false"] .slash { display: inline; }
         #audio-dock input { width: 70px; accent-color: #d4af37; cursor: pointer; }
 
-        body.light-mode #audio-dock { background: #fff; border-color: #b89862; } body.light-mode #audio-dock button { color: #6b4e24; }
-        body.light-mode #turn-banner span { color: #4a3c2f; text-shadow: none; background: linear-gradient(90deg, transparent, rgba(255,252,246,.96) 20%, rgba(255,252,246,.96) 80%, transparent); }
-
-        /* =========================================================
-           MODE TERANG v2 - VIVID PLAY (warna jenuh, kontras tinggi)
-           Menimpa aturan light-mode sebelumnya. Papan dibuat hijau
-           felt cerah agar slot & kartu "pop", panel tetap krem hangat.
-           ========================================================= */
-        body.light-mode {
-            --panel-bg: rgba(255, 250, 238, 0.97);
-            --text-main: #2e2218;
-            --gold-border: #b8860b;
-            background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.55), transparent 60%),
-                        repeating-linear-gradient(92deg, rgba(184,134,11,.05) 0 2px, transparent 2px 9px),
-                        linear-gradient(#fcf1d6, #efd9a6);
-            color: var(--text-main);
-        }
-        body.light-mode :focus-visible { outline-color: #c2610a; }
-
-        /* Judul & teks umum */
-        body.light-mode .game-title { background: linear-gradient(#d9961f, #9a5a0a 60%, #6b3a05); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 2px rgba(90,50,5,.25)); }
-        body.light-mode .game-subtitle { color: #8a5208; }
-        body.light-mode .game-desc, body.light-mode .legend { color: #3b2a16; }
-        body.light-mode .header h1, body.light-mode .side-panel h3, body.light-mode .modal-content h3 { color: #7a4a0e; text-shadow: none; border-color: rgba(184,134,11,.5); }
-        body.light-mode .legend i { border-color: #8a6a2a; }
-        body.light-mode .name-inputs input { background: #fffdf6; color: #3b2a16; border-color: #c9a24a; }
-        body.light-mode .name-inputs input:focus { border-color: #b8620a; box-shadow: 0 0 0 3px rgba(224,160,40,.4); }
-        body.light-mode .start-btn { background: linear-gradient(#f0b73f, #c27a14); color: #fff; border-color: #8a5208; text-shadow: 0 1px 2px rgba(80,40,0,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px rgba(140,90,10,.35); }
-        body.light-mode .start-btn:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 16px rgba(140,90,10,.45); }
-
-        /* Panel */
-        body.light-mode .glass-panel, body.light-mode .side-panel, body.light-mode .controls {
-            background: rgba(255, 250, 238, 0.98) !important; border: 1px solid #d4a53a; box-shadow: 0 4px 14px rgba(120,80,10,.18) !important;
-        }
-        body.light-mode .side-log-content, body.light-mode .side-deck-content, body.light-mode .side-score-content { color: #2e2218; }
-        body.light-mode .logs { background: #fffdf6 !important; color: #2e2218 !important; border-color: #d4a53a !important; text-shadow: none; }
-        body.light-mode .ctl-sep { background: rgba(184,134,11,.5); }
-        body.light-mode .chip { background: #ffefc2; border-color: #d4a53a; color: #3b2a16; }
-        body.light-mode .chip b { color: #9a5200; }
-
-        body.light-mode .float-num { text-shadow: 0 1px 3px rgba(255,255,255,.9); }
-        body.light-mode .float-num.dmg { color: #d62f2f; } body.light-mode .float-num.heal { color: #1a8a4a; }
-
-        /* Papan: felt hijau cerah */
-        body.light-mode .board { border-color: #b8860b; box-shadow: 0 8px 22px rgba(90,60,10,.28), inset 0 0 0 3px #f6dd9a; }
-        body.light-mode .mat {
-            background: repeating-linear-gradient(60deg, rgba(255,235,160,.10) 0 1px, transparent 1px 34px),
-                        repeating-linear-gradient(-60deg, rgba(255,235,160,.10) 0 1px, transparent 1px 34px),
-                        radial-gradient(ellipse at center, #47ad78, #1f7549 88%);
-        }
-        body.light-mode .player-area { border-color: rgba(255,240,190,.55); }
-        body.light-mode .active-turn { animation: auraPulse 2s infinite; background: rgba(255,225,120,.16); border-color: #ffd76a !important; }
-        body.light-mode .magic-divider { background: linear-gradient(90deg, transparent, #ffe08a, transparent); box-shadow: 0 0 8px rgba(255,224,138,.8); }
-        body.light-mode .magic-divider::after { background: #ffe08a; box-shadow: 0 0 10px #ffe08a; }
-        body.light-mode .nameplate { background: #fff3cf; border-color: #b8860b; color: #3b2a16; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
-        body.light-mode .nameplate::before { background: #b8860b; }
-        body.light-mode .active-turn .nameplate::before { background: #f0a000; box-shadow: 0 0 6px #f0a000; }
-        body.light-mode .active-turn .nameplate::after { color: #137a3c; }
-
-        /* Slot */
-        body.light-mode .slot-white, body.light-mode .slot-green, body.light-mode .slot-yellow,
-        body.light-mode .slot-brown, body.light-mode .slot-black, body.light-mode .slot-red { box-shadow: inset 0 2px 5px rgba(70,40,5,.28); }
-        body.light-mode .slot-white  { background: linear-gradient(#fffaf0, #f6e7bf); border-color: #d9b45a; }
-        body.light-mode .slot-green  { background: linear-gradient(#c4efd0, #7fcf9c); border-color: #2a8f54; }
-        body.light-mode .slot-yellow { background: linear-gradient(#ffeaa3, #f3c04a); border-color: #c58a10; }
-        body.light-mode .slot-brown  { background: linear-gradient(145deg, #d99a64, #9a5a30); border-color: #6e3f1f; }
-        body.light-mode .slot-black  { background: linear-gradient(#7b8494, #454c5a); border-color: #2f3540; }
-        body.light-mode .slot-red    { background: linear-gradient(#ffb9ae, #ea7a6c); border-color: #b02a2a; }
-        body.light-mode .slot-white::before  { color: rgba(110,70,20,.85); font-weight: 800; }
-        body.light-mode .slot-green::before  { color: #145a35; font-weight: 800; }
-        body.light-mode .slot-yellow::before { color: #6b4200; font-weight: 800; }
-        body.light-mode .slot-brown span { background: #fff1d6; border-color: #8a5330; color: #4a2a12 !important; }
-        body.light-mode .slot-black span, body.light-mode .slot-red span { color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-        body.light-mode .slot-red span { background: radial-gradient(circle at 35% 28%, #ff9f8f, #d02f2f 45%, #6a0e0e); box-shadow: inset 0 -4px 8px rgba(0,0,0,.4), 0 0 12px rgba(255,70,70,.45); }
-        body.light-mode .slot-black:hover { box-shadow: 0 0 12px rgba(240,160,0,.8), inset 0 2px 5px rgba(0,0,0,.3); }
-        /* angka placeholder slot kosong (inline putih transparan) */
-        body.light-mode [style*="rgba(255,255,255,0.15)"] { color: rgba(90,55,10,.38) !important; }
-
-        /* Kartu */
-        body.light-mode .card {
-            --c1: #fffaf0; --c2: #f1d89a; --a1: #d49a3a; --a2: #6b3f0f; --tag: #6e3a0a;
-            border-color: #b8860b; color: #2e2218; box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 4px 8px rgba(90,55,10,.4);
-        }
-        body.light-mode .slot-green .card, body.light-mode .card.k-spell { --c1: #eefaf1; --c2: #9fdcb4; --a1: #3fb27a; --a2: #0d4a2e; --tag: #14653c; border-color: #2a8f54; }
-        body.light-mode .slot-yellow .card, body.light-mode .card.k-domain { --c1: #fff4c6; --c2: #f0bd45; --a1: #e0a020; --a2: #7a4604; --tag: #7a4200; border-color: #c58a10; }
-        body.light-mode .card.k-bidak { --c1: #edf6fc; --c2: #a9d0e8; --a1: #4a9ac4; --a2: #17435e; --tag: #1c5678; border-color: #397fa6; }
-        body.light-mode .card h4 { background: linear-gradient(#7a4f2a, #43280f); color: #fff4d6; border-color: #b8860b; }
-        body.light-mode .card.k-bidak h4 { background: linear-gradient(#477fa3, #28536f); border-color: #397fa6; }
-        body.light-mode .slot-green .card h4, body.light-mode .card.k-spell h4 { background: linear-gradient(#2f8a5c, #14502f); border-color: #2a8f54; }
-        body.light-mode .slot-yellow .card h4, body.light-mode .card.k-domain h4 { background: linear-gradient(#b87a14, #6e4306); border-color: #c58a10; }
-        body.light-mode .card p { background: #3b2412; color: #ffd76a; border-color: #b8860b; }
-        body.light-mode .card.k-bidak p { background: #17384f; color: #d5efff; border-color: #397fa6; }
-        body.light-mode .card.k-spell p { background: #153b2a; color: #c9f5d9; border-color: #2a8f54; }
-        body.light-mode .card.k-domain p { background: #523708; color: #ffe28a; border-color: #c58a10; }
-        body.light-mode .card.selected { border-color: #e02f20; box-shadow: 0 0 18px rgba(224,47,32,.8), 0 0 0 2px rgba(224,47,32,.5); }
-        body.light-mode .card.used { opacity: .7; filter: grayscale(45%) sepia(20%); }
-        body.light-mode .card[onclick]:hover { box-shadow: inset 0 0 0 1px #fff, 0 8px 14px rgba(90,55,10,.45), 0 0 12px rgba(240,160,0,.8); }
-
-        /* Tombol aksi: berwarna jenuh */
-        body.light-mode .controls button { color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.4); border-color: rgba(0,0,0,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 3px 6px rgba(90,55,10,.3); }
-        body.light-mode .controls button:hover { filter: brightness(1.08); }
-        body.light-mode .controls button[onclick="bukaTangan()"]         { background: linear-gradient(#62c46d, #328a40) !important; }
-        body.light-mode .controls button[onclick="faseSerang()"]        { background: linear-gradient(#ef6a5e, #bb2f2f) !important; }
-        body.light-mode .controls button[onclick="akhiriGiliran()"]     { background: linear-gradient(#f5ae48, #c97a14) !important; }
-        body.light-mode .controls button[onclick="unduhLaporanSkor()"]  { background: linear-gradient(#3fb4b4, #1f7f80) !important; }
-        body.light-mode .step { background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.7); color: #fff; }
-        body.light-mode [style*="rgba(20,15,10,0.8)"] { background: linear-gradient(#8a5a32, #5a3a1c) !important; color: #fff4d6; }
-
-        /* Modal */
-        body.light-mode .modal-overlay { background: rgba(60,40,15,.55); }
-        body.light-mode .modal-content { background: linear-gradient(145deg, #fffdf6, #f8e8c4); border-color: #b8860b; color: #2e2218; box-shadow: inset 0 0 0 4px #fffdf6, inset 0 0 0 5px rgba(184,134,11,.55), 0 12px 28px rgba(90,55,10,.35); }
-        body.light-mode .modal-input { background: #fff; color: #2e2218; border-color: #c9a24a; }
-        body.light-mode .btn-ok { background: linear-gradient(#62c46d, #328a40); color: #fff; border-color: #1f6a2c; }
-        body.light-mode .btn-cancel { background: linear-gradient(#ef6a5e, #bb2f2f); color: #fff; border-color: #8a1f1f; }
-
-        /* Warna inline dari JS (skor, deck, log) */
-        body.light-mode [style*="color:#dcd0bc"], body.light-mode [style*="color: #dcd0bc"] { color: #3b2a16 !important; }
-        body.light-mode [style*="color:#e3dac9"], body.light-mode [style*="color: #e3dac9"] { color: #2e2218 !important; }
-        body.light-mode [style*="color:#d4af37"], body.light-mode [style*="color: #d4af37"] { color: #9a5200 !important; }
-        body.light-mode [style*="color:#4caf50"] { color: #178a3c !important; }
-        body.light-mode [style*="color:#f44336"] { color: #d02525 !important; }
-        body.light-mode [style*="color:gray"] { color: #6b5a4b !important; }
-        body.light-mode [style*="background:#2b4a2d"] { background: #2f8f55 !important; color: #fff !important; }
-        body.light-mode [style*="padding:2px 5px; margin:2px"] { background: #f7e1a3 !important; border-color: #c9962a !important; color: #4a2f12; font-weight: 700; }
-
-        /* Dock audio, tombol tema, banner */
-        body.light-mode #theme-toggle, body.light-mode #audio-dock { background: #fff3cf; border-color: #b8860b; box-shadow: 0 3px 8px rgba(90,55,10,.3); }
-        body.light-mode #audio-dock button { color: #7a4a0e; }
-        body.light-mode #audio-dock input { accent-color: #c27a14; }
-        body.light-mode #turn-banner span { color: #5a3a0a; text-shadow: none; border-color: #b8860b; background: linear-gradient(90deg, transparent, rgba(255,243,207,.98) 20%, rgba(255,243,207,.98) 80%, transparent); }
-        body.light-mode ::-webkit-scrollbar-track { background: rgba(120,80,10,.12); }
-        body.light-mode ::-webkit-scrollbar-thumb { background: #c9962a; border-color: #8a5a10; }
-
-        @media screen and (max-width: 768px) {
-            body.light-mode .controls { background: rgba(255,246,222,.99) !important; border-top: 2px solid #b8860b; box-shadow: 0 -4px 12px rgba(90,55,10,.25) !important; }
-        }
-
         /* =========================================
            STICKY: HP bar, Log, Live Score ikut saat scroll
            ========================================= */
         .sticky-hud { position: sticky; top: 10px; z-index: 30; }
         .sticky-hud .status-bar { margin-bottom: 8px; }
         .game-wrapper { align-items: flex-start; }
-        .side-panel { position: sticky; top: 70px; align-self: flex-start; height: calc(100vh - 80px); max-height: calc(100vh - 80px); min-height: 0; } /* top 70px: lolos dari dock audio & tombol tema yang fixed */
+        .side-panel { position: sticky; top: 70px; align-self: flex-start; height: calc(100vh - 80px); max-height: calc(100vh - 80px); min-height: 0; } /* top 70px: lolos dari dock audio yang fixed */
         .side-log-content, .side-deck-content { min-height: 0; }
         .center-panel { align-self: stretch; }
         .sticky-hud .glass-panel { backdrop-filter: blur(10px); }
-        body:not(.light-mode) .sticky-hud .glass-panel { background: rgba(30,24,18,.96); }
-        /* Layout 1 kolom: beri ruang di bawah dock audio & tombol tema yang fixed */
+        .sticky-hud .glass-panel { background: rgba(30,24,18,.96); }
+        /* Layout 1 kolom: beri ruang di bawah dock audio yang fixed */
         @media screen and (max-width: 1024px) {
             .sticky-hud { top: 66px; }
         }
@@ -645,7 +386,6 @@
                 background-attachment: scroll;
                 background: linear-gradient(160deg, #34271d, #17120e 70%);
             }
-            body.light-mode { background: linear-gradient(160deg, #fcf1d6, #efd9a6 70%); }
             #landing-page { min-height: auto; justify-content: flex-start; padding-top: 64px; }
             .fan::before { display: none; }
             #main-game { padding-top: 62px; }
@@ -665,9 +405,6 @@
                 min-width: 0;
                 padding: 6px;
                 background: radial-gradient(ellipse at center, #21412f, #0d1b13 88%);
-            }
-            body.light-mode .mat {
-                background: radial-gradient(ellipse at center, #47ad78, #1f7549 88%);
             }
             .player-area { margin-top: 6px; padding: 22px 0 3px; }
             .playmat-grid {
@@ -722,10 +459,6 @@
                 background: rgba(20,15,10,.98) !important;
                 box-shadow: 0 -3px 8px rgba(0,0,0,.45) !important;
             }
-            body.light-mode .controls {
-                background: rgba(255,246,222,.99) !important;
-                box-shadow: 0 -3px 8px rgba(90,55,10,.2) !important;
-            }
             .controls button {
                 min-width: 0;
                 min-height: 40px;
@@ -757,7 +490,6 @@
     </div>
 
     
-    <button id="theme-toggle" onclick="toggleTheme()" title="Ganti Mode Tampilan">🌞</button>
 
     <div id="custom-modal" class="modal-overlay">
         <div class="modal-content">
@@ -2258,24 +1990,6 @@
             kirimStateOnline();
         }
 
-        function toggleTheme() {
-            document.body.classList.toggle('light-mode');
-            const btn = document.getElementById('theme-toggle');
-            if(document.body.classList.contains('light-mode')) {
-                btn.innerHTML = '🌙'; 
-                localStorage.setItem('mathracages_theme', 'light');
-            } else {
-                btn.innerHTML = '🌞'; 
-                localStorage.setItem('mathracages_theme', 'dark');
-            }
-        }
-        
-        window.addEventListener('DOMContentLoaded', () => {
-            if(localStorage.getItem('mathracages_theme') === 'light') {
-                document.body.classList.add('light-mode');
-                document.getElementById('theme-toggle').innerHTML = '🌙';
-            }
-        });
 // ===== TAMBAHAN FITUR NEW GAME (KEMBALI KE HALAMAN AWAL) =====
         
         // Simpan referensi fungsi cekKemenangan yang asli
@@ -2511,10 +2225,10 @@
             if (!rm) {
                 for (let i = 0; i < 42; i++) { const e = ember(); e.y = Math.random() * H; ps.push(e); }
                 (function tick() {
-                    x.clearRect(0, 0, W, H); const light = document.body.classList.contains('light-mode');
+                    x.clearRect(0, 0, W, H);
                     for (let i = ps.length - 1; i >= 0; i--) {
                         const p = ps[i];
-                        if (p.k === 0) { p.p += .02; p.x += p.vx + Math.sin(p.p) * .25; p.y += p.vy; if (p.y < -10) Object.assign(p, ember()); x.globalAlpha = p.a * (light ? .5 : 1); x.fillStyle = light ? '#b8862b' : '#ffd76a'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+                        if (p.k === 0) { p.p += .02; p.x += p.vx + Math.sin(p.p) * .25; p.y += p.vy; if (p.y < -10) Object.assign(p, ember()); x.globalAlpha = p.a; x.fillStyle = '#ffd76a'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
                         else { p.vy += .22; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.rot += p.vr; p.life -= .007; if (p.life <= 0 || p.y > H + 20) { ps.splice(i, 1); continue; } x.save(); x.globalAlpha = Math.min(1, p.life * 1.5); x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = p.col; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
                     }
                     requestAnimationFrame(tick);
